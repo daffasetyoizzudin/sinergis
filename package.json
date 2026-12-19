@@ -1,0 +1,27 @@
+{
+  "name": "sinergi-tegal-gis",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SINERGIS Tegal: Sistem Informasi Geografis Terintegrasi Kota Tegal (Three.js + Leaflet)",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@geoman-io/leaflet-geoman-free": "^2.17.0",
+    "@netlify/cache": "^4.2.2",
+    "@netlify/functions": "^6.1.2",
+    "@supabase/supabase-js": "2.120.0",
+    "hls.js": "^1.7.4",
+    "leaflet": "^1.9.4",
+    "lucide": "^0.469.0",
+    "three": "^0.170.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SINERGIS Tegal: Sistem Informasi Geografis Terintegrasi Kota Tegal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('sinergi_tegal_theme_v1');
+        document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Official Print Layout Container (BAPPERIDA Kota Tegal) -->
+  <div id="print-bapperida-layout"></div>
+
+  <div class="app-shell">
+    <!-- Top Navigation HUD -->
+    <header id="app-header" class="app-header header-cosmic">
+      <button type="button" class="brand-anchor" data-nav="landing" aria-label="Beranda SINERGIS Tegal">
+        <span class="brand-wordmark">SINERGIS Tegal</span>
+      </button>
+
+      <nav class="header-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link active" id="nav-btn-landing" data-nav="landing">
+          <i data-lucide="globe" class="icon-xs"></i><span class="nav-label-full">Beranda</span><span class="nav-label-short">Beranda</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-btn-map" data-nav="map">
+          <i data-lucide="map" class="icon-xs"></i><span class="nav-label-full">Peta GIS</span><span class="nav-label-short">Peta</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-btn-plans" data-nav="plans">
+          <i data-lucide="hard-hat" class="icon-xs"></i><span class="nav-label-full">Rencana Pembangunan</span><span class="nav-label-short">Rencana</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-btn-thematic" data-nav="thematic">
+          <i data-lucide="layers" class="icon-xs"></i><span class="nav-label-full">Peta Tematik</span><span class="nav-label-short">Tematik</span>
+        </button>
+        <button type="button" class="nav-link" id="nav-btn-sectoral" data-nav="sectoral">
+          <i data-lucide="table" class="icon-xs"></i><span class="nav-label-full">Data Sektoral</span><span class="nav-label-short">Sektoral</span>
+        </button>
+        <button type="button" class="nav-link hidden" id="nav-btn-admin" data-nav="admin">
+          <i data-lucide="shield" class="icon-xs"></i><span class="nav-label-full">Admin</span><span class="nav-label-short">Admin</span>
+        </button>
+      </nav>
+
+      <div class="header-right">
+        <button type="button" class="btn-icon header-util-btn theme-toggle-btn" id="btn-toggle-theme" title="Ganti ke Mode Terang (Light)" aria-label="Ganti Mode Gelap atau Terang">
+          <i data-lucide="sun" class="icon-xs"></i>
+        </button>
+        <button type="button" class="btn-icon header-util-btn" id="btn-share-view" title="Bagikan Tampilan Peta">
+          <i data-lucide="share-2" class="icon-xs"></i>
+        </button>
+        <button type="button" class="btn-icon header-util-btn" id="btn-open-credits" title="Sumber &amp; Lisensi Data">
+          <i data-lucide="database" class="icon-xs"></i>
+        </button>
+
+        <button type="button" class="btn-header-login" id="btn-header-login" title="Masuk ke akun SINERGIS Tegal">
+          <i data-lucide="log-in" class="icon-xs"></i>
+          <span>Login</span>
+        </button>
+
+        <div class="header-account-bar hidden" id="header-account-bar">
+          <span class="auth-account-name" id="auth-user-pill" title="Akun yang sedang masuk"></span>
+          <button type="button" class="btn-header-logout" id="btn-header-logout" title="Keluar dari akun">
+            <i data-lucide="log-out" class="icon-xs"></i>
+            <span class="logout-label">Keluar</span>
+          </button>
+        </div>
+
+        <span class="corner-city-mark">KOTA TEGAL</span>
+      </div>
+    </header>
+
+    <!-- Main Views Stack -->
+    <div class="views-stack">
+
+      <!-- PAGE 1: THREE.JS ROTATING EARTH LANDING -->
+      <main id="landing-page" class="view-panel landing-view">
+        <canvas id="earth-canvas" aria-label="Visualisasi 3D Bumi berputar interaktif"></canvas>
+
+        <div class="landing-overlay">
+          <div class="hero-center">
+            <h1 class="hero-title">SINERGIS<br />KOTA TEGAL</h1>
+            <p class="hero-subtitle">
+              Sistem Informasi Geografis Terintegrasi Kota Tegal untuk pemetaan spasial kolaboratif, peta rencana pembangunan, matriks risiko 27 kelurahan, dan ekspor data SIG.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-hero-pill" data-nav="map">
+                <i data-lucide="map" class="icon-sm"></i>
+                Buka Peta GIS
+              </button>
+              <button type="button" class="btn-hero-secondary" data-nav="plans">
+                <i data-lucide="hard-hat" class="icon-sm"></i>
+                Rencana Pembangunan
+              </button>
+              <button type="button" class="btn-hero-secondary" data-nav="thematic">
+                <i data-lucide="layers" class="icon-sm"></i>
+                Peta Tematik &amp; Matriks
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-globe-controls">
+              <button type="button" class="globe-chip-btn" id="btn-focus-tegal-globe">
+                <i data-lucide="crosshair" class="icon-xs"></i> Fokus Kota Tegal
+              </button>
+              <button type="button" class="globe-chip-btn" id="btn-toggle-earth-spin">
+                <i data-lucide="pause" class="icon-xs"></i> Jeda Rotasi
+              </button>
+              <span id="earth-telemetry-lon" class="tabular" style="font-size:11px; color: var(--ink-secondary); text-shadow: 0 2px 8px #000;">
+                6.87°S · 109.13°E
+              </span>
+              <span id="landing-env-telemetry" class="landing-env-pill tabular" title="Telemetri Cuaca, Kualitas Udara &amp; Pesisir Kota Tegal">
+                Memuat cuaca Kota Tegal...
+              </span>
+            </div>
+
+            <div class="hero-telemetry tabular" aria-label="Statistik Data Geospasial">
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-users">0</span>
+                <span class="telemetry-label">Kontributor</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-cats">0</span>
+                <span class="telemetry-label">Kategori</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-points" style="color:#38bdf8;">0</span>
+                <span class="telemetry-label">Points</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-lines" style="color:#fbbf24;">0</span>
+                <span class="telemetry-label">Lines</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-polygons" style="color:#34d399;">0</span>
+                <span class="telemetry-label">Polygons</span>
+              </div>
+              <div class="telemetry-item">
+                <span class="telemetry-value" id="stat-total-circles" style="color:#c084fc;">0</span>
+                <span class="telemetry-label">Circles</span>
+              </div>
+            </div>
+
+            <div class="hero-crest">
+              <i data-lucide="compass" class="icon-sm" style="color: var(--accent-sky);"></i>
+              <span>BAPPERIDA KOTA TEGAL · SINERGIS Tegal v7</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- PAGE 2: COLLABORATIVE GIS MAP -->
+      <section id="map-page" class="view-panel map-view hidden" aria-label="Peta GIS Kolaboratif">
+        <aside id="map-sidebar" class="map-sidebar">
+          <div class="sidebar-header">
+            <h3><i data-lucide="sliders" class="icon-sm" style="color:var(--accent-sky);"></i> Layer &amp; Kontribusi</h3>
+            <button type="button" class="btn-icon" id="btn-close-sidebar" title="Tutup Panel">
+              <i data-lucide="chevron-left" class="icon-sm"></i>
+            </button>
+          </div>
+
+          <div class="sidebar-body">
+            <div>
+              <div class="sidebar-section-head">
+                <span>Batas Administratif Kota Tegal</span>
+              </div>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Tampilkan Batas 27 Kelurahan</span>
+                <input type="checkbox" id="toggle-gis-boundaries" checked style="width:16px;height:16px;accent-color:var(--accent-sky);cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Label Nama Kelurahan</span>
+                <input type="checkbox" id="toggle-gis-labels" style="width:16px;height:16px;accent-color:var(--accent-sky);cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:0;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Batas RT / RW (1.089 RT)</span>
+                <input type="checkbox" id="toggle-gis-rt-boundaries" style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer;" />
+              </label>
+            </div>
+
+            <div>
+              <div class="sidebar-section-head">
+                <span style="display:flex;align-items:center;gap:6px;"><i data-lucide="radar" class="icon-xs" style="color:var(--accent-sky);"></i> Layer Pemantauan Live</span>
+              </div>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Radar Hujan Live (Real-Time + Prakiraan)</span>
+                <input type="checkbox" id="toggle-gis-radar" style="width:16px;height:16px;accent-color:var(--accent-sky);cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Titik CCTV Kota Tegal</span>
+                <input type="checkbox" id="toggle-gis-cctv" checked style="width:16px;height:16px;accent-color:var(--accent-emerald);cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Tampilan Pintar Google Maps (Buka saat Zoom)</span>
+                <input type="checkbox" id="toggle-gis-cluster" checked style="width:16px;height:16px;accent-color:var(--accent-sky);cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Tampilkan Jaringan Jalan &amp; Garis</span>
+                <input type="checkbox" id="toggle-gis-lines" style="width:16px;height:16px;accent-color:#f59e0b;cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Tampilkan Area Poligon &amp; Radius</span>
+                <input type="checkbox" id="toggle-gis-polygons" style="width:16px;height:16px;accent-color:#10b981;cursor:pointer;" />
+              </label>
+              <label class="cat-filter-row" style="margin-bottom:0;">
+                <span style="font-size:12px;font-weight:700;color:var(--ink-primary);">Overlay Rencana Pembangunan</span>
+                <input type="checkbox" id="toggle-gis-devplans" style="width:16px;height:16px;accent-color:#8b5cf6;cursor:pointer;" />
+              </label>
+            </div>
+
+            <div>
+              <div class="sidebar-section-head">
+                <span id="sidebar-cluster-heading">7 Klaster &amp; Kategori</span>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button type="button" id="btn-toggle-clusters" style="background:none;border:0;color:var(--ink-muted);font-size:10px;font-weight:700;cursor:pointer;">Buka/Tutup</button>
+                  <button type="button" id="btn-toggle-all-cats" style="background:none;border:0;color:var(--accent-sky);font-size:11px;font-weight:700;cursor:pointer;">Semua</button>
+                </div>
+              </div>
+              <div id="categories-filter-container"></div>
+              <button type="button" id="btn-open-new-cat" class="btn btn-ghost" style="width:100%; margin-top:8px; border-style:dashed;">
+                <i data-lucide="folder-plus" class="icon-sm"></i> Buat Kategori Baru
+              </button>
+            </div>
+
+            <div>
+              <div class="sidebar-section-head">
+                <span style="display:flex;align-items:center;gap:6px;"><i data-lucide="crown" class="icon-xs" style="color:#fbbf24;"></i> Top Contributors</span>
+              </div>
+              <div id="leaderboard-sidebar-container"></div>
+            </div>
+          </div>
+
+          <div id="sidebar-user-history" class="sidebar-footer"></div>
+        </aside>
+
+        <div id="mobile-sidebar-backdrop" class="map-backdrop hidden"></div>
+
+        <div class="map-canvas-wrap">
+          <div id="map"></div>
+
+          <div id="map-search-container" class="map-search-bar">
+            <button type="button" class="btn-icon" id="btn-toggle-sidebar" title="Panel Kategori" style="border:0;background:transparent;">
+              <i data-lucide="menu" class="icon-sm"></i>
+            </button>
+            <input type="text" id="map-search-input" class="map-search-input" placeholder="Cari tempat Tegal, objek, atau tempel link Google Maps..." autocomplete="off" />
+            <button type="button" class="btn-icon" id="btn-map-search" title="Cari" style="border:0;background:transparent;">
+              <i data-lucide="search" class="icon-xs"></i>
+            </button>
+            <button type="button" class="btn-icon" id="btn-center-tegal" title="Fokus Kota Tegal" style="background:var(--accent-sky);color:var(--bg-void);border:0;border-radius:999px;">
+              <i data-lucide="navigation" class="icon-xs"></i>
+            </button>
+            <div id="map-search-results" class="map-search-dropdown hidden"></div>
+          </div>
+
+          <div class="map-top-right" style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="btn-icon" id="btn-hand-tool" title="Alat Geser Peta (Hand Tool · Shortcut H)" aria-pressed="false" style="background:var(--bg-deep);border-color:var(--line-strong);width:38px;height:38px;">
+              <i data-lucide="hand" class="icon-sm" style="color:var(--accent-sky);"></i>
+            </button>
+            <button type="button" class="btn-icon" id="btn-locate-gps" title="Lokasi Saya (GPS)" style="background:var(--bg-deep);border-color:var(--line-strong);width:38px;height:38px;">
+              <i data-lucide="locate-fixed" class="icon-sm" style="color:var(--accent-emerald);"></i>
+            </button>
+            <button type="button" class="btn-icon" id="btn-measure-tool" title="Alat Ukur Jarak & Luas Cepat" style="background:var(--bg-deep);border-color:var(--line-strong);width:38px;height:38px;">
+              <i data-lucide="ruler" class="icon-sm" style="color:var(--accent-amber);"></i>
+            </button>
+            <button type="button" class="btn-icon" id="btn-buffer-tool" title="Analisis Radius / Buffer Wilayah" style="background:var(--bg-deep);border-color:var(--line-strong);width:38px;height:38px;">
+              <i data-lucide="circle-dot" class="icon-sm" style="color:#c084fc;"></i>
+            </button>
+            <button type="button" class="btn-icon" id="btn-start-briefing" title="Mode Paparan Eksekutif" style="background:var(--bg-deep);border-color:var(--line-strong);width:38px;height:38px;">
+              <i data-lucide="presentation" class="icon-sm" style="color:var(--accent-sky);"></i>
+            </button>
+            <div style="position:relative;">
+              <button type="button" class="btn btn-ghost" id="btn-basemap-toggle" style="background:var(--bg-deep);border-color:var(--line-strong);">
+                <i data-lucide="layers" class="icon-xs" style="color:var(--accent-sky);"></i> <span class="basemap-btn-prefix">Pilihan </span>Peta
+              </button>
+              <div id="basemap-dropdown" class="basemap-menu hidden">
+                <button type="button" class="basemap-option" data-basemap="satellite">
+                  <span class="basemap-dot active" id="dot-sat"></span> Satelit Detail (Esri)
+                </button>
+                <button type="button" class="basemap-option" data-basemap="dark">
+                  <span class="basemap-dot" id="dot-dark"></span> Mode Gelap (Dark)
+                </button>
+                <button type="button" class="basemap-option" data-basemap="osm">
+                  <span class="basemap-dot" id="dot-osm"></span> Peta Jalan (OSM)
+                </button>
+                <button type="button" class="basemap-option" data-basemap="light">
+                  <span class="basemap-dot" id="dot-light"></span> Terang Minimalis
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Measure Chip -->
+          <div id="map-measure-chip" class="map-measure-chip hidden">
+            <i data-lucide="ruler" class="icon-xs" style="color:var(--accent-amber);"></i>
+            <span id="map-measure-text" class="tabular">Klik peta untuk mengukur</span>
+            <button type="button" id="btn-clear-measure" style="background:none;border:0;color:var(--ink-muted);cursor:pointer;padding:2px;" title="Tutup Ukur"><i data-lucide="x" class="icon-xs"></i></button>
+          </div>
+
+          <!-- Floating Hand Tool (Pan) Chip -->
+          <div id="map-hand-chip" class="map-measure-chip map-hand-chip hidden">
+            <i data-lucide="hand" class="icon-xs" style="color:var(--accent-sky);"></i>
+            <span>Mode Geser Peta (Hand Tool) — seret bebas tanpa terganggu popup</span>
+            <button type="button" id="btn-close-hand-tool" style="background:none;border:0;color:var(--ink-muted);cursor:pointer;padding:2px;" title="Matikan Mode Geser"><i data-lucide="x" class="icon-xs"></i></button>
+          </div>
+
+          <!-- Floating Buffer / Radius Analysis Panel -->
+          <div id="map-buffer-panel" class="map-buffer-panel hidden">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span style="font-family:var(--font-display);font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;color:#e9d5ff;">
+                <i data-lucide="circle-dot" class="icon-xs" style="color:#c084fc;"></i> Analisis Radius Wilayah
+              </span>
+              <button type="button" id="btn-close-buffer" class="btn-icon" style="width:26px;height:26px;border-radius:7px;" title="Tutup Analisis Radius">
+                <i data-lucide="x" class="icon-xs"></i>
+              </button>
+            </div>
+            <div id="buffer-instruction" style="font-size:11px;color:var(--ink-muted);margin-bottom:8px;">
+              Klik titik mana saja di peta (atau tombol Radius pada popup objek) untuk menghitung cakupan wilayah.
+            </div>
+            <div id="buffer-preset-btns" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;">
+              <button type="button" class="buffer-preset-btn" data-buffer-m="250">250 m</button>
+              <button type="button" class="buffer-preset-btn active" data-buffer-m="500">500 m</button>
+              <button type="button" class="buffer-preset-btn" data-buffer-m="1000">1 km</button>
+              <button type="button" class="buffer-preset-btn" data-buffer-m="2000">2 km</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+              <input type="range" id="buffer-radius-range" min="100" max="5000" step="50" value="500" style="flex:1;accent-color:#c084fc;" />
+              <span id="buffer-radius-label" class="tabular" style="font-size:11px;font-weight:800;color:#e9d5ff;min-width:52px;text-align:right;">500 m</span>
+            </div>
+            <div id="buffer-results-body" class="hidden" style="border-top:1px solid var(--line-subtle);padding-top:10px;display:flex;flex-direction:column;gap:8px;"></div>
+            <button type="button" id="btn-save-buffer-circle" class="btn btn-primary hidden" style="width:100%;margin-top:10px;padding:7px 12px;font-size:11px;">
+              <i data-lucide="plus" class="icon-xs"></i> Simpan Zona sebagai Circle
+            </button>
+          </div>
+
+          <!-- NASA GPM Precipitation Radar Timeline Bar (GIS Map) -->
+          <div id="gis-radar-bar" class="radar-playback-bar hidden">
+            <button type="button" id="gis-radar-play" class="btn-icon" style="width:30px;height:30px;border-radius:8px;" title="Putar / Jeda Animasi Radar">
+              <i data-lucide="play" class="icon-xs"></i>
+            </button>
+            <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px;">
+              <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--accent-sky);">
+                <span>RADAR HUJAN LIVE · JATENG</span>
+                <span id="gis-radar-time" class="tabular">--:-- WIB</span>
+              </div>
+              <input type="range" id="gis-radar-slider" min="0" max="8" value="3" style="width:100%;accent-color:var(--accent-sky);cursor:pointer;" />
+              <div class="radar-scale-bar">
+                <span>Ringan</span>
+                <span class="radar-scale-grad"></span>
+                <span>Lebat</span>
+              </div>
+            </div>
+            <button type="button" id="gis-radar-regional" class="btn btn-ghost" style="padding:5px 8px;font-size:10px;" title="Lihat Sebaran Hujan Jawa Tengah">
+              Jateng
+            </button>
+            <button type="button" id="gis-radar-close" class="btn-icon" style="width:28px;height:28px;border-radius:8px;" title="Matikan Radar">
+              <i data-lucide="x" class="icon-xs"></i>
+            </button>
+          </div>
+
+          <!-- Live Kota Tegal Weather / AQI / Rob Chip + Expandable Detail -->
+          <button type="button" id="map-env-chip" class="map-env-chip tabular" title="Klik untuk detail cuaca, kualitas udara &amp; pasang laut Kota Tegal">
+            <i data-lucide="cloud-rain" class="icon-xs" style="color:var(--accent-sky);"></i>
+            <span id="map-env-chip-text">Cuaca Tegal: memuat...</span>
+          </button>
+          <div id="map-env-popover" class="map-env-popover hidden"></div>
+
+          <!-- Executive Briefing Tour Card -->
+          <div id="briefing-hud-card" class="briefing-hud-card hidden"></div>
+
+          <!-- Progressive Landmark / Zoom Pill -->
+          <div id="map-lod-pill" class="map-lod-pill hidden"></div>
+
+          <!-- Real-time Coordinate Readout (WGS84 + UTM 49S) -->
+          <div id="map-coord-readout" class="map-coord-readout tabular">
+            -6.86940, 109.12560 · UTM 49S 292852E 9240347N
+          </div>
+
+          <div class="map-zoom-stack">
+            <button type="button" id="btn-map-zoom-in" title="Perbesar"><i data-lucide="plus" class="icon-sm"></i></button>
+            <button type="button" id="btn-map-zoom-out" title="Perkecil" style="border-top:1px solid var(--line-subtle);"><i data-lucide="minus" class="icon-sm"></i></button>
+          </div>
+
+          <div class="fab-container">
+            <div id="fab-categories-list" class="fab-menu hidden"></div>
+            <button type="button" id="btn-fab-trigger" class="fab-main-btn" title="Tambah Objek Spasial">
+              <i data-lucide="plus" class="icon-lg"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: THEMATIC MATRICES & RISK ANALYSIS -->
+      <section id="thematic-page" class="view-panel thematic-view hidden" aria-label="Peta Tematik dan Matriks Risiko">
+        <div class="thematic-toolbar">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <label for="thematic-topic-selector" style="font-size:12px;font-weight:700;color:var(--accent-sky);">Matriks:</label>
+            <select id="thematic-topic-selector" class="field-select" style="width:auto;min-width:210px;padding:7px 12px;font-weight:700;"></select>
+            <select id="thematic-year-selector" class="field-select tabular" style="width:auto;padding:7px 10px;font-weight:700;" title="Tahun Data"></select>
+
+            <div id="thematic-admin-actions" class="hidden" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost" id="btn-add-year" title="Tambah Snapshot Tahun Baru">
+                <i data-lucide="calendar" class="icon-xs"></i> + Tahun
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-add-matrix">
+                <i data-lucide="plus" class="icon-xs"></i> Matriks Baru
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-edit-indicators">
+                <i data-lucide="settings-2" class="icon-xs"></i> Indikator &amp; Bobot
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-manage-kelurahan">
+                <i data-lucide="map-pin" class="icon-xs"></i> Kelurahan
+              </button>
+              <button type="button" class="btn-icon danger" id="btn-delete-matrix" title="Hapus Matriks Aktif">
+                <i data-lucide="trash-2" class="icon-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="role-switcher" role="group" aria-label="Tata Letak">
+            <button type="button" class="role-btn" id="btn-layout-map" data-layout="map-only">Peta</button>
+            <button type="button" class="role-btn active" id="btn-layout-split" data-layout="split">Bagi 2</button>
+            <button type="button" class="role-btn" id="btn-layout-table" data-layout="table-only">Tabel</button>
+          </div>
+        </div>
+
+        <div id="thematic-workspace" class="thematic-workspace">
+          <div class="thematic-map-pane">
+            <div id="thematic-map"></div>
+
+            <div class="thematic-map-tools" style="position:absolute;top:16px;left:16px;z-index:1002;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <button type="button" class="btn btn-primary" id="btn-print-thematic">
+                <i data-lucide="printer" class="icon-xs"></i> Cetak Peta Resmi
+              </button>
+              <button type="button" class="btn btn-ghost map-pill-toggle plan-map-ctrl" id="btn-toggle-them-hand" title="Aktifkan Mode Geser Peta (Hand Tool)" aria-pressed="false">
+                <i data-lucide="hand" class="icon-xs"></i> Geser Peta
+              </button>
+              <button type="button" class="btn btn-ghost map-pill-toggle plan-map-ctrl" id="btn-toggle-them-labels">
+                <i data-lucide="tag" class="icon-xs"></i> Label Kelurahan
+              </button>
+              <button type="button" class="btn btn-ghost map-pill-toggle plan-map-ctrl" id="btn-toggle-them-gis-overlay">
+                <i data-lucide="layers" class="icon-xs"></i> Objek Peta GIS
+              </button>
+              <button type="button" class="btn btn-ghost map-pill-toggle plan-map-ctrl" id="btn-toggle-them-radar">
+                <i data-lucide="cloud-rain" class="icon-xs"></i> Radar Hujan
+              </button>
+            </div>
+
+            <div id="them-radar-bar" class="radar-playback-bar radar-thematic hidden">
+              <button type="button" id="them-radar-play" class="btn-icon" style="width:28px;height:28px;border-radius:8px;" title="Putar / Jeda Radar">
+                <i data-lucide="play" class="icon-xs"></i>
+              </button>
+              <div style="display:flex;flex-direction:column;gap:3px;flex:1;min-width:120px;">
+                <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;color:var(--accent-sky);">
+                  <span>RADAR HUJAN LIVE</span>
+                  <span id="them-radar-time" class="tabular">--:-- WIB</span>
+                </div>
+                <input type="range" id="them-radar-slider" min="0" max="8" value="3" style="width:100%;accent-color:var(--accent-sky);cursor:pointer;" />
+                <div class="radar-scale-bar">
+                  <span>Ringan</span>
+                  <span class="radar-scale-grad"></span>
+                  <span>Lebat</span>
+                </div>
+              </div>
+              <button type="button" id="them-radar-close" class="btn-icon" style="width:26px;height:26px;border-radius:8px;" title="Matikan Radar">
+                <i data-lucide="x" class="icon-xs"></i>
+              </button>
+            </div>
+
+            <div class="thematic-legend">
+              <div id="thematic-legend-title" style="font-size:11px;font-weight:800;margin-bottom:8px;color:var(--ink-primary);">Tingkat Risiko Spasial</div>
+              <div id="thematic-legend-items" style="display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--ink-secondary);">
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:#ef4444;"></span> 4 - Sangat Tinggi</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:#eab308;"></span> 3 - Tinggi</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:#22c55e;"></span> 2 - Rendah</div>
+                <div style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:3px;background:#0ea5e9;"></span> 1 - Sangat Rendah</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="thematic-table-pane">
+            <div style="padding:14px 16px;border-bottom:1px solid var(--line-subtle);display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <h3 id="thematic-topic-title" style="margin:0;font-family:var(--font-display);font-size:15px;">Strategi Sanitasi Kota</h3>
+                <span id="thematic-mode-badge" class="tabular thematic-unit-pill">Kelurahan · Skor 1.00 - 4.00</span>
+              </div>
+              <div id="thematic-stats-grid" class="risk-stats-grid tabular">
+                <div class="risk-stat-box"><span id="thematic-stat-label-4" style="color:#f87171;">Sgt Tinggi</span><strong id="thematic-stat-4" style="color:#ef4444;">0</strong></div>
+                <div class="risk-stat-box"><span id="thematic-stat-label-3" style="color:#facc15;">Tinggi</span><strong id="thematic-stat-3" style="color:#eab308;">0</strong></div>
+                <div class="risk-stat-box"><span id="thematic-stat-label-2" style="color:#4ade80;">Rendah</span><strong id="thematic-stat-2" style="color:#22c55e;">0</strong></div>
+                <div class="risk-stat-box"><span id="thematic-stat-label-1" style="color:#38bdf8;">Sgt Rendah</span><strong id="thematic-stat-1" style="color:#0ea5e9;">0</strong></div>
+              </div>
+              <div class="thematic-main-filters">
+                <select id="thematic-filter-kec" class="field-select" style="padding:6px 8px;font-size:11px;">
+                  <option value="all">Semua Kecamatan</option>
+                  <option value="TEGAL BARAT">Tegal Barat</option>
+                  <option value="TEGAL TIMUR">Tegal Timur</option>
+                  <option value="TEGAL SELATAN">Tegal Selatan</option>
+                  <option value="MARGADANA">Margadana</option>
+                </select>
+                <input type="text" id="thematic-search-kel" class="field-input" style="padding:6px 8px;font-size:11px;" placeholder="Cari kelurahan..." />
+                <select id="thematic-sort-mode" class="field-select" style="padding:6px 8px;font-size:11px;">
+                  <option value="default">Urut Wilayah</option>
+                  <option value="score-desc">Risiko Tertinggi</option>
+                  <option value="score-asc">Risiko Terendah</option>
+                </select>
+              </div>
+              <div id="thematic-rt-filters" class="thematic-rt-filters hidden">
+                <select id="thematic-filter-kel" class="field-select" style="padding:6px 8px;font-size:11px;">
+                  <option value="all">Semua Kelurahan</option>
+                </select>
+                <select id="thematic-filter-rw" class="field-select" style="padding:6px 8px;font-size:11px;">
+                  <option value="all">Semua RW</option>
+                </select>
+                <select id="thematic-metric-selector" class="field-select hidden" style="padding:6px 8px;font-size:11px;" title="Metrik pewarnaan peta"></select>
+              </div>
+            </div>
+
+            <div class="data-table-wrap">
+              <table class="data-table tabular">
+                <thead>
+                  <tr id="thematic-table-header-row"></tr>
+                </thead>
+                <tbody id="thematic-table-body"></tbody>
+              </table>
+            </div>
+
+            <div id="thematic-table-pagination" class="thematic-pagination hidden">
+              <span id="thematic-page-info" class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);">1–100 dari 1.089 RT</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" id="btn-thematic-prev-page" class="btn btn-ghost" style="padding:4px 9px;font-size:11px;">&lsaquo; Sebelumnya</button>
+                <button type="button" id="btn-thematic-next-page" class="btn btn-ghost" style="padding:4px 9px;font-size:11px;">Berikutnya &rsaquo;</button>
+              </div>
+            </div>
+
+            <div style="padding:12px 16px;border-top:1px solid var(--line-subtle);background:var(--bg-surface);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span id="thematic-editor-status" style="font-size:11px;font-weight:700;color:var(--ink-muted);display:flex;align-items:center;gap:6px;"></span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button type="button" id="btn-download-thematic-template" class="btn btn-ghost hidden" style="padding:7px 10px;font-size:11px;" title="Unduh Template Excel (.xlsx) sesuai unit aktif">
+                  <i data-lucide="file-spreadsheet" class="icon-xs"></i> Template Excel
+                </button>
+                <button type="button" id="btn-import-thematic-data" class="btn btn-ghost hidden" style="padding:7px 10px;font-size:11px;" title="Impor data massal dari file Excel (.xlsx/.xls) atau CSV">
+                  <i data-lucide="upload" class="icon-xs"></i> Impor Excel/CSV
+                </button>
+                <input type="file" id="thematic-import-file-input" accept=".xlsx,.xls,.csv" class="hidden" />
+                <select id="thematic-export-format" class="field-select" style="width:auto;padding:6px 8px;font-size:11px;">
+                  <option value="excel">Excel (.xls)</option>
+                  <option value="csv">CSV (.csv)</option>
+                  <option value="geojson">GeoJSON (.geojson)</option>
+                </select>
+                <button type="button" id="btn-export-thematic" class="btn btn-ghost" style="padding:7px 11px;font-size:11px;">
+                  <i data-lucide="download" class="icon-xs"></i> Ekspor Matriks
+                </button>
+                <button type="button" id="btn-save-thematic" class="btn btn-emerald hidden">
+                  <i data-lucide="save" class="icon-xs"></i> Simpan Data
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: ADMIN CONSOLE -->
+      <section id="admin-page" class="view-panel admin-view hidden" aria-label="Konsol Administrator">
+        <div class="admin-container">
+          <div class="admin-banner">
+            <div>
+              <h2>Konsol Administrator SINERGIS Tegal</h2>
+              <p style="margin:0;color:var(--ink-secondary);font-size:13px;">
+                Kelola objek spasial kolaboratif, kategori dinamis, kontributor, log audit, serta ekspor &amp; impor GIS standar.
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div style="text-align:right;">
+                <span style="display:block;font-size:11px;color:var(--ink-muted);">Perlu Verifikasi</span>
+                <strong id="admin-stat-pending" class="tabular" style="font-family:var(--font-display);font-size:24px;color:var(--accent-amber);">0</strong>
+              </div>
+              <div style="text-align:right;border-left:1px solid var(--line-subtle);padding-left:18px;">
+                <span style="display:block;font-size:11px;color:var(--ink-muted);">Total Aktivitas</span>
+                <strong id="admin-stat-activity-today" class="tabular" style="font-family:var(--font-display);font-size:24px;">0</strong>
+              </div>
+              <div style="text-align:right;border-left:1px solid var(--line-subtle);padding-left:18px;">
+                <span style="display:block;font-size:11px;color:var(--ink-muted);">Kontributor</span>
+                <strong id="admin-stat-users-active" class="tabular" style="font-family:var(--font-display);font-size:24px;color:var(--accent-sky);">0</strong>
+              </div>
+              <button type="button" class="btn btn-ghost" id="btn-reset-local-db" title="Kembalikan Data Demo Awal">
+                <i data-lucide="rotate-ccw" class="icon-xs"></i> Reset Demo
+              </button>
+            </div>
+          </div>
+
+          <div class="admin-tabs">
+            <button type="button" class="admin-tab-btn active" id="admin-tab-btn-overview" data-admin-tab="overview">
+              <i data-lucide="layout-dashboard" class="icon-xs"></i> Ringkasan
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-objects" data-admin-tab="objects">
+              <i data-lucide="map-pin" class="icon-xs"></i> Objek Spasial
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-categories" data-admin-tab="categories">
+              <i data-lucide="folder" class="icon-xs"></i> Kategori &amp; Klaster
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-users" data-admin-tab="users">
+              <i data-lucide="users" class="icon-xs"></i> Pengguna
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-activities" data-admin-tab="activities">
+              <i data-lucide="activity" class="icon-xs"></i> Log Audit
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-data-io" data-admin-tab="data-io">
+              <i data-lucide="download-cloud" class="icon-xs"></i> Ekspor &amp; Impor
+            </button>
+            <button type="button" class="admin-tab-btn" id="admin-tab-btn-cctv" data-admin-tab="cctv">
+              <i data-lucide="video" class="icon-xs"></i> CCTV &amp; Sensor
+            </button>
+          </div>
+
+          <!-- Tab 1: Overview -->
+          <div id="admin-tab-panel-overview" style="display:flex;flex-direction:column;gap:20px;">
+            <div class="stats-row-6 tabular">
+              <div class="stat-metric-card"><span>Total Users</span><strong id="overview-user-count">0</strong></div>
+              <div class="stat-metric-card"><span>Kategori</span><strong id="overview-cat-count">0</strong></div>
+              <div class="stat-metric-card"><span>Point</span><strong id="overview-point-count" style="color:#38bdf8;">0</strong></div>
+              <div class="stat-metric-card"><span>Line</span><strong id="overview-line-count" style="color:#fbbf24;">0</strong></div>
+              <div class="stat-metric-card"><span>Polygon</span><strong id="overview-polygon-count" style="color:#34d399;">0</strong></div>
+              <div class="stat-metric-card"><span>Circle</span><strong id="overview-circle-count" style="color:#c084fc;">0</strong></div>
+            </div>
+
+            <div class="admin-grid-3">
+              <div class="panel-card">
+                <h3 style="margin:0 0 14px;font-family:var(--font-display);font-size:16px;">Objek Terbaru</h3>
+                <div id="dashboard-recent-places" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+              <div class="panel-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="margin:0;font-family:var(--font-display);font-size:16px;">Tipe Geometri</h3>
+                  <span style="font-size:11px;color:var(--accent-emerald);font-weight:700;">Lokal</span>
+                </div>
+                <div id="admin-geometry-chart" class="chart-bars"></div>
+              </div>
+              <div class="panel-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <h3 style="margin:0;font-family:var(--font-display);font-size:16px;">Objek per Kecamatan</h3>
+                  <span style="font-size:11px;color:var(--accent-sky);font-weight:700;">Auto-PiP</span>
+                </div>
+                <div id="admin-kecamatan-chart" class="chart-bars"></div>
+              </div>
+            </div>
+
+            <div id="admin-db-monitor-card" class="panel-card" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <i data-lucide="database" class="icon-sm" style="color:var(--accent-sky);"></i>
+                  <div>
+                    <h3 style="margin:0;font-family:var(--font-display);font-size:15px;">Monitor Kapasitas DB &amp; Cache</h3>
+                    <div id="admin-cache-status" style="font-size:11px;color:var(--text-muted);">Sumber sinkronisasi: -</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" id="btn-admin-refresh-db-stats" class="btn btn-sm btn-ghost">
+                    <i data-lucide="refresh-cw" class="icon-xs"></i> Muat Ulang
+                  </button>
+                  <button type="button" id="btn-admin-purge-cdn" class="btn btn-sm btn-primary">
+                    <i data-lucide="rotate-ccw" class="icon-xs"></i> Purge Cache CDN
+                  </button>
+                </div>
+              </div>
+
+              <div class="tabular">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:6px;">
+                  <span id="admin-db-usage-label" style="font-weight:700;color:var(--text-secondary);">Memuat statistik kapasitas database...</span>
+                  <span id="admin-db-pct-badge" class="badge-chip badge-sky">-</span>
+                </div>
+                <div style="height:8px;border-radius:999px;background:var(--bg-surface);overflow:hidden;border:1px solid var(--line-subtle);">
+                  <div id="admin-db-usage-bar" style="height:100%;width:0%;background:#10b981;transition:width .35s ease;"></div>
+                </div>
+              </div>
+
+              <div id="admin-db-tables-list" class="tabular" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Spatial Objects -->
+          <div id="admin-tab-panel-objects" class="panel-card hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:16px;">Daftar Objek Spasial &amp; Moderasi</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <select id="admin-objects-status-filter" class="field-select" style="width:auto;">
+                  <option value="all">Semua Status</option>
+                  <option value="verified">Terverifikasi</option>
+                  <option value="pending">Menunggu Verifikasi</option>
+                  <option value="rejected">Ditolak</option>
+                </select>
+                <input type="text" id="admin-objects-search" class="field-input" style="max-width:240px;" placeholder="Cari objek / kelurahan..." />
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama</th>
+                    <th>Tipe</th>
+                    <th>Kategori</th>
+                    <th>Wilayah (Kel/Kec)</th>
+                    <th>Status</th>
+                    <th>Pembuat</th>
+                    <th style="text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-objects-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Categories, Clusters + Merge -->
+          <div id="admin-tab-panel-categories" class="admin-grid-overview hidden">
+            <div class="panel-card">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+                <h3 style="margin:0;font-family:var(--font-display);font-size:16px;">Semua Kategori &amp; Klaster</h3>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <select id="admin-cat-cluster-filter" class="field-select" style="width:auto;max-width:210px;padding:7px 10px;font-size:12px;" aria-label="Saring Kategori berdasarkan Klaster">
+                    <option value="all">Semua Klaster</option>
+                  </select>
+                  <button type="button" class="btn btn-primary" id="btn-admin-add-cat">
+                    <i data-lucide="plus" class="icon-xs"></i> Tambah Kategori
+                  </button>
+                </div>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kategori</th>
+                      <th>Klaster Bidang</th>
+                      <th>Deskripsi</th>
+                      <th style="text-align:right;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-categories-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:18px;">
+              <div class="panel-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                  <h3 style="margin:0;font-family:var(--font-display);font-size:16px;display:flex;align-items:center;gap:8px;">
+                    <i data-lucide="folder-tree" class="icon-sm" style="color:var(--accent-sky);"></i> Kelola Klaster
+                  </h3>
+                  <button type="button" class="btn btn-ghost" id="btn-admin-add-cluster" style="padding:6px 10px;font-size:11.5px;">
+                    <i data-lucide="plus" class="icon-xs"></i> Klaster
+                  </button>
+                </div>
+                <p style="margin:0 0 12px;font-size:11.5px;color:var(--ink-muted);line-height:1.45;">
+                  Atur pengelompokan &amp; urutan klaster yang tampil di panel layer Peta GIS serta Data Sektoral.
+                </p>
+                <div id="admin-clusters-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+              </div>
+
+              <div class="panel-card">
+                <h3 style="margin:0 0 8px;font-family:var(--font-display);font-size:16px;display:flex;align-items:center;gap:8px;">
+                  <i data-lucide="git-merge" class="icon-sm" style="color:var(--accent-sky);"></i> Merge Kategori
+                </h3>
+                <p style="margin:0 0 16px;font-size:12px;color:var(--ink-muted);line-height:1.5;">
+                  Gabungkan kategori asal ke kategori tujuan. Semua objek spasial otomatis bermigrasi lalu kategori asal dihapus.
+                </p>
+                <form id="form-merge-category" style="display:flex;flex-direction:column;gap:14px;">
+                  <div>
+                    <label class="field-label" for="merge-source-cat">Kategori Asal (Dihapus)</label>
+                    <select id="merge-source-cat" class="field-select" required></select>
+                  </div>
+                  <div>
+                    <label class="field-label" for="merge-target-cat">Kategori Tujuan (Dipertahankan)</label>
+                    <select id="merge-target-cat" class="field-select" required></select>
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="width:100%;">
+                    <i data-lucide="check" class="icon-xs"></i> Jalankan Merge Kategori
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Users -->
+          <div id="admin-tab-panel-users" class="panel-card hidden">
+            <h3 style="margin:0 0 16px;font-family:var(--font-display);font-size:16px;">Manajemen Kontributor</h3>
+            <div style="overflow-x:auto;">
+              <table class="data-table tabular">
+                <thead>
+                  <tr>
+                    <th>Kontributor</th>
+                    <th>Email</th>
+                    <th>Peran</th>
+                    <th>Skor</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-users-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 5: Audit Log -->
+          <div id="admin-tab-panel-activities" class="panel-card hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:16px;">Log Audit Aktivitas</h3>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <input type="text" id="filter-activity-search" class="field-input" style="width:180px;" placeholder="Cari user / target..." />
+                <select id="filter-activity-time" class="field-select" style="width:auto;">
+                  <option value="all">Semua Waktu</option>
+                  <option value="today">Hari Ini</option>
+                  <option value="week">Minggu Ini</option>
+                  <option value="month">Bulan Ini</option>
+                </select>
+                <select id="filter-activity-type" class="field-select" style="width:auto;">
+                  <option value="all">Semua Aksi</option>
+                  <option value="add">Tambah</option>
+                  <option value="edit">Edit</option>
+                  <option value="delete">Hapus</option>
+                  <option value="merge">Merge</option>
+                </select>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table tabular">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Kegiatan</th>
+                    <th>Target</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-activities-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 6: Export & Import GIS -->
+          <div id="admin-tab-panel-data-io" class="admin-grid-2 hidden">
+            <div class="panel-card">
+              <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:16px;">Ekspor Data Spasial GIS</h3>
+              <p style="margin:0 0 18px;font-size:12px;color:var(--ink-muted);">Unduh data peta dalam format GeoJSON, KML, CSV, atau Excel XML.</p>
+              <form id="form-export-data" style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                  <label class="field-label" for="export-filter-category">Saringan Kategori</label>
+                  <select id="export-filter-category" class="field-select"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="export-filter-type">Tipe Objek Spasial</label>
+                  <select id="export-filter-type" class="field-select">
+                    <option value="all">Semua Tipe (Point, Line, Polygon, Circle)</option>
+                    <option value="point">Point</option>
+                    <option value="line">Line</option>
+                    <option value="polygon">Polygon</option>
+                    <option value="circle">Circle</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="export-format">Format GIS Tujuan</label>
+                  <select id="export-format" class="field-select">
+                    <option value="geojson">GeoJSON (.geojson)</option>
+                    <option value="kml">KML Google Earth (.kml)</option>
+                    <option value="csv">CSV Flat Data (.csv)</option>
+                    <option value="excel">Excel XML Spreadsheet (.xls)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">
+                  <i data-lucide="download-cloud" class="icon-xs"></i> Ekspor Objek Spasial
+                </button>
+              </form>
+
+              <hr style="border:0;border-top:1px solid var(--line-subtle);margin:20px 0;" />
+
+              <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:15px;">Ekspor Matriks Tematik (27 Kelurahan)</h3>
+              <p style="margin:0 0 14px;font-size:12px;color:var(--ink-muted);">Unduh skor risiko kelurahan beserta poligon batasnya.</p>
+              <form id="form-export-thematic-admin" style="display:flex;flex-direction:column;gap:12px;">
+                <div>
+                  <label class="field-label" for="export-thematic-topic-select">Topik Matriks</label>
+                  <select id="export-thematic-topic-select" class="field-select"></select>
+                </div>
+                <div>
+                  <label class="field-label" for="export-thematic-format">Format Matriks</label>
+                  <select id="export-thematic-format" class="field-select">
+                    <option value="excel">Excel XML Spreadsheet (.xls)</option>
+                    <option value="csv">CSV (.csv)</option>
+                    <option value="geojson">GeoJSON Poligon + Skor (.geojson)</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-emerald" style="width:100%;">
+                  <i data-lucide="download" class="icon-xs"></i> Ekspor Matriks Tematik
+                </button>
+              </form>
+            </div>
+
+            <div class="panel-card">
+              <h3 style="margin:0 0 6px;font-family:var(--font-display);font-size:16px;">Impor Data Spasial GIS</h3>
+              <p style="margin:0 0 18px;font-size:12px;color:var(--ink-muted);">Unggah file GeoJSON (.geojson), KML (.kml), atau CSV (.csv) untuk impor massal.</p>
+              <label for="import-file-input" style="display:block;border:2px dashed var(--line-strong);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;background:var(--bg-surface);">
+                <input type="file" id="import-file-input" accept=".geojson,.json,.kml,.csv" class="hidden" />
+                <i data-lucide="file-up" class="icon-lg" style="color:var(--accent-sky);margin-bottom:8px;"></i>
+                <div style="font-size:13px;font-weight:700;">Pilih File GIS (.geojson, .kml, .csv)</div>
+                <div style="font-size:11px;color:var(--ink-muted);margin-top:4px;">Pratinjau otomatis sebelum disimpan ke data lokal</div>
+              </label>
+
+              <div id="import-preview-box" class="hidden" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
+                <div style="overflow-x:auto;max-height:150px;border:1px solid var(--line-subtle);border-radius:10px;">
+                  <table class="data-table">
+                    <thead><tr><th>Nama</th><th>Tipe</th><th>Deskripsi</th></tr></thead>
+                    <tbody id="import-preview-tbody"></tbody>
+                  </table>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span id="import-preview-count" style="font-size:12px;color:var(--ink-muted);">0 objek</span>
+                  <button type="button" id="btn-execute-import" class="btn btn-emerald">
+                    <i data-lucide="check" class="icon-xs"></i> Masukkan ke Data
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Full-width Kota Tegal Public Places OSM Importer -->
+            <div class="panel-card" style="grid-column: 1 / -1;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+                <div>
+                  <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:16px;">Impor Tempat Publik Kota Tegal (OpenStreetMap)</h3>
+                  <p style="margin:0;font-size:12px;color:var(--ink-muted);">Tarik fasilitas nyata Kota Tegal (RSUD, Sekolah, Kampus, Pasar, Stasiun, Wisata) secara legal berlisensi ODbL (&copy; OpenStreetMap contributors).</p>
+                </div>
+                <button type="button" id="btn-load-tegal-pois" class="btn btn-primary">
+                  <i data-lucide="map-pin" class="icon-xs"></i> Muat Daftar Tempat Kota Tegal
+                </button>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="kesehatan" checked /> Fasilitas Kesehatan</label>
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="pendidikan" checked /> Pendidikan</label>
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="pemerintahan" checked /> Pemerintahan</label>
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="transportasi" checked /> Transportasi</label>
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="ekonomi" checked /> Pasar &amp; Ekonomi</label>
+                <label class="poi-chip-check"><input type="checkbox" class="poi-group-cb" value="publik" checked /> Ruang Publik &amp; Ibadah</label>
+              </div>
+
+              <div id="poi-sync-preview-box" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+                <div style="max-height:240px;overflow-y:auto;border:1px solid var(--line-subtle);border-radius:12px;">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th style="width:34px;text-align:center;"><input type="checkbox" id="poi-select-all" checked style="accent-color:var(--accent-sky);cursor:pointer;" /></th>
+                        <th>Nama Tempat</th>
+                        <th>Kategori</th>
+                        <th>Wilayah Terdeteksi</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="poi-sync-tbody"></tbody>
+                  </table>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                  <span id="poi-sync-count" style="font-size:12px;color:var(--ink-muted);">0 tempat dimuat</span>
+                  <button type="button" id="btn-import-selected-pois" class="btn btn-emerald">
+                    <i data-lucide="check-circle-2" class="icon-xs"></i> Impor Terpilih ke Peta
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 7: CCTV & Sensor Pemantauan Kota Tegal -->
+          <div id="admin-tab-panel-cctv" class="panel-card hidden">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+              <div>
+                <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:16px;">Kamera CCTV &amp; Titik Pantau Kota Tegal</h3>
+                <p style="margin:0;font-size:12px;color:var(--ink-muted);">Hubungkan URL stream resmi Diskominfo / Dishub ATCS (.m3u8 HLS), Snapshot JPEG, atau halaman embed pemantau kota.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-admin-add-cctv">
+                <i data-lucide="plus" class="icon-xs"></i> Tambah CCTV
+              </button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Kamera</th>
+                    <th>Instansi / OPD</th>
+                    <th>Wilayah</th>
+                    <th>Tipe Feed</th>
+                    <th>Status</th>
+                    <th style="text-align:right;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-cctv-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: DATA SEKTORAL (REKAP KATEGORI, ATRIBUT & SMART IMPOR) -->
+      <section id="sectoral-page" class="view-panel sectoral-view hidden" aria-label="Rekap Data Sektoral dan Atribut">
+        <div class="sectoral-container">
+          <div class="admin-banner">
+            <div>
+              <h2>Data &amp; Rekap Sektoral Kota Tegal</h2>
+              <p style="margin:0;color:var(--ink-secondary);font-size:13px;">
+                Pilih kategori untuk menampilkan jumlah total, rincian atribut lengkap, sebaran per 27 kelurahan, impor Excel/CSV OPD, serta ekspor siap rapat.
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <select id="sectoral-category-select" class="field-select" style="width:auto;min-width:220px;font-weight:700;" aria-label="Pilih Kategori Data Sektoral"></select>
+              <button type="button" class="btn btn-primary" id="btn-open-sectoral-import">
+                <i data-lucide="file-spreadsheet" class="icon-xs"></i> Impor Excel / CSV
+              </button>
+              <button type="button" class="btn btn-emerald" id="btn-sectoral-export-xlsx">
+                <i data-lucide="download" class="icon-xs"></i> Ekspor .xlsx
+              </button>
+              <button type="button" class="btn btn-ghost" id="btn-sectoral-export-csv">CSV</button>
+              <button type="button" class="btn btn-ghost" id="btn-sectoral-export-geojson">GeoJSON</button>
+              <button type="button" class="btn btn-ghost" id="btn-sectoral-print" title="Cetak Laporan PDF Kop BAPPERIDA">
+                <i data-lucide="printer" class="icon-xs"></i> Cetak
+              </button>
+            </div>
+          </div>
+
+          <div id="sectoral-kpi-grid" class="sectoral-kpi-grid tabular"></div>
+
+          <div class="panel-card" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="sectoral-toolbar">
+              <div class="role-switcher" role="group" aria-label="Sub-Tab Data Sektoral">
+                <button type="button" class="role-btn active" data-sectoral-tab="detail">Daftar Rincian &amp; Keterangan</button>
+                <button type="button" class="role-btn" data-sectoral-tab="kelurahan">Rekap 27 Kelurahan</button>
+                <button type="button" class="role-btn" data-sectoral-tab="ipb">Scorecard IPB 2026</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span id="sectoral-detail-count" class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);">0 objek</span>
+                <button type="button" class="btn btn-ghost" id="btn-sectoral-to-thematic" style="border-color:rgba(56,189,248,0.45);color:var(--accent-sky);">
+                  <i data-lucide="layers" class="icon-xs"></i> Visualisasikan Blank Spot ke Peta Tematik
+                </button>
+              </div>
+            </div>
+
+            <div id="sectoral-panel-detail" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:8px;" class="sectoral-filters-grid">
+                <select id="sectoral-filter-kec" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua Kecamatan</option>
+                  <option value="TEGAL BARAT">Tegal Barat</option>
+                  <option value="TEGAL TIMUR">Tegal Timur</option>
+                  <option value="TEGAL SELATAN">Tegal Selatan</option>
+                  <option value="MARGADANA">Margadana</option>
+                </select>
+                <select id="sectoral-filter-kel" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua Kelurahan</option>
+                </select>
+                <select id="sectoral-filter-status" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua Status</option>
+                  <option value="verified">Terverifikasi</option>
+                  <option value="pending">Pending</option>
+                  <option value="rejected">Ditolak</option>
+                </select>
+                <input type="text" id="sectoral-search-input" class="field-input" style="padding:8px 10px;font-size:12px;" placeholder="Cari nama, jenjang, keterangan..." />
+              </div>
+
+              <div style="overflow-x:auto;border:1px solid var(--line-subtle);border-radius:12px;">
+                <table class="data-table tabular">
+                  <thead id="sectoral-detail-thead"></thead>
+                  <tbody id="sectoral-detail-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="sectoral-panel-kelurahan" class="hidden">
+              <div style="overflow-x:auto;border:1px solid var(--line-subtle);border-radius:12px;">
+                <table class="data-table tabular">
+                  <thead id="sectoral-kel-thead"></thead>
+                  <tbody id="sectoral-kel-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="sectoral-panel-ipb" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--bg-surface);border:1px solid var(--line-subtle);border-radius:12px;padding:10px 12px;">
+                <div style="font-size:12px;">
+                  <strong style="color:var(--accent-sky);">Indeks Perkotaan Berkelanjutan (IPB) Kota Tegal 2026</strong>
+                  <div style="font-size:11px;color:var(--ink-muted);">41 Kelompok Fasilitas · Rekonsiliasi Capaian OPD &amp; Keterpetakan Peta GIS</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input type="file" id="ipb-import-file" accept=".xlsx,.xls" class="hidden" />
+                  <button type="button" id="btn-ipb-import-xlsx" class="btn btn-primary" style="padding:7px 10px;font-size:11px;">
+                    <i data-lucide="file-up" class="icon-xs"></i> Impor Form IPB (.xlsx)
+                  </button>
+                  <button type="button" id="btn-ipb-export-xlsx" class="btn btn-emerald" style="padding:7px 10px;font-size:11px;">
+                    <i data-lucide="file-down" class="icon-xs"></i> Ekspor Form IPB (.xlsx)
+                  </button>
+                  <button type="button" id="btn-ipb-params" class="btn btn-ghost" style="padding:7px 10px;font-size:11px;">
+                    <i data-lucide="sliders-horizontal" class="icon-xs"></i> Parameter Kota
+                  </button>
+                </div>
+              </div>
+
+              <div id="ipb-kpi-grid" class="sectoral-kpi-grid tabular"></div>
+
+              <div class="ipb-filters-grid">
+                <select id="ipb-filter-cluster" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua Klaster (7 Bidang)</option>
+                </select>
+                <select id="ipb-filter-opd" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua OPD</option>
+                </select>
+                <select id="ipb-filter-status" class="field-select" style="padding:8px 10px;font-size:12px;">
+                  <option value="all">Semua Status Capaian</option>
+                  <option value="met">Memenuhi Standar (≥100%)</option>
+                  <option value="below">Di Bawah Standar</option>
+                  <option value="unfilled">Belum Diisi OPD</option>
+                  <option value="mapped">Sudah Ada di Peta GIS</option>
+                  <option value="unmapped">Belum Ada Titik GIS</option>
+                </select>
+                <input type="text" id="ipb-search-input" class="field-input" style="padding:8px 10px;font-size:12px;" placeholder="Cari kode (12.1), indikator, OPD..." />
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span id="ipb-filtered-count" class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);">99 indikator</span>
+                <span style="font-size:10px;color:var(--ink-muted);">P = Pembilang · Y = Penyebut · Sumber awal OSM (Draf) siap dilengkapi OPD</span>
+              </div>
+
+              <div style="overflow-x:auto;border:1px solid var(--line-subtle);border-radius:12px;">
+                <table class="data-table tabular">
+                  <thead>
+                    <tr>
+                      <th>Kode</th>
+                      <th>OPD</th>
+                      <th>Fasilitas / Indikator IPB</th>
+                      <th>P / Y</th>
+                      <th>Standar / Kinerja</th>
+                      <th>Capaian</th>
+                      <th>Progres GIS</th>
+                      <th style="text-align:right;">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ipb-table-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: PETA RENCANA PEMBANGUNAN KOTA TEGAL -->
+      <section id="plans-page" class="view-panel plans-view hidden" aria-label="Peta Rencana Pembangunan Kota Tegal">
+        <!-- Top Header Strip -->
+        <div class="plans-topbar">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <div style="width:32px;height:32px;border-radius:10px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.35);display:flex;align-items:center;justify-content:center;color:var(--accent-sky);">
+                <i data-lucide="hard-hat" class="icon-sm"></i>
+              </div>
+              <div>
+                <h2 style="margin:0;font-family:var(--font-display);font-size:16px;font-weight:800;line-height:1.15;">Peta Rencana Pembangunan Kota Tegal</h2>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+                  <span id="plans-role-badge" style="font-size:10.5px;color:var(--ink-muted);font-weight:600;">Akses Publik Transparan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="plans-mode-switch" role="group" aria-label="Pilih Sumber Data Pembangunan">
+              <button type="button" id="btn-plans-mode-real" class="plans-mode-btn active" data-plan-mode="real">
+                Data Riil (<span id="plans-count-real">0</span>)
+              </button>
+              <button type="button" id="btn-plans-mode-demo" class="plans-mode-btn" data-plan-mode="demo">
+                Contoh Demo (<span id="plans-count-demo">15</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="plans-topbar-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-open-citizen-proposal" class="btn btn-primary" style="background:#8b5cf6;border-color:#8b5cf6;color:#fff;">
+              <i data-lucide="megaphone" class="icon-xs"></i> Ajukan Usulan Warga
+            </button>
+            <button type="button" id="btn-open-pokir-proposal" class="btn btn-primary" style="background:#db2777;border-color:#db2777;color:#fff;" title="Wajib login akun terlebih dahulu untuk mengajukan Usulan Reses / Pokir DPRD">
+              <i data-lucide="landmark" class="icon-xs"></i> Ajukan Usulan Reses / Pokir
+            </button>
+            <button type="button" id="btn-open-add-plan" class="btn btn-emerald hidden">
+              <i data-lucide="plus" class="icon-xs"></i> Tambah Rencana Proyek
+            </button>
+            <button type="button" id="btn-reset-demo-plans" class="btn btn-ghost hidden" title="Pulihkan ulang 19 proyek contoh demo">
+              <i data-lucide="rotate-ccw" class="icon-xs"></i> Reset Contoh Demo
+            </button>
+          </div>
+        </div>
+
+        <!-- Demo Notice Banner -->
+        <div id="plans-demo-banner" class="plans-demo-banner hidden">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+            <i data-lucide="sparkles" class="icon-sm" style="color:var(--accent-amber);flex-shrink:0;"></i>
+            <span style="font-size:12px;color:#fde68a;font-weight:600;">
+              <strong>Mode Contoh Demo Aktif</strong> — Menampilkan 19 proyek simulasi Kota Tegal agar fitur mudah ditinjau. <strong>Data Riil BAPPERIDA</strong> tersimpan terpisah dan masih kosong.
+            </span>
+          </div>
+          <button type="button" id="btn-switch-back-real" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;border-color:rgba(245,158,11,0.45);color:#fde68a;white-space:nowrap;">
+            Beralih ke Data Riil
+          </button>
+        </div>
+
+        <!-- Compact KPI Strip -->
+        <div id="plans-kpi-strip" class="plans-kpi-strip tabular">
+          <div class="plan-kpi-card">
+            <span class="plan-kpi-label">Total Proyek</span>
+            <strong id="kpi-plans-total" class="plan-kpi-value">0</strong>
+            <span id="kpi-plans-total-sub" class="plan-kpi-sub">Semua status tahun terpilih</span>
+          </div>
+          <div class="plan-kpi-card">
+            <span class="plan-kpi-label" style="color:#34d399;">Sudah Terealisasi</span>
+            <strong id="kpi-plans-done" class="plan-kpi-value" style="color:#34d399;">0</strong>
+            <span id="kpi-plans-done-sub" class="plan-kpi-sub">0% selesai dari rencana</span>
+          </div>
+          <div class="plan-kpi-card">
+            <span class="plan-kpi-label" style="color:#fbbf24;">Sedang Berjalan</span>
+            <strong id="kpi-plans-ongoing" class="plan-kpi-value" style="color:#fbbf24;">0</strong>
+            <span id="kpi-plans-ongoing-sub" class="plan-kpi-sub">Tahap konstruksi / lelang</span>
+          </div>
+          <div class="plan-kpi-card">
+            <span class="plan-kpi-label" style="color:#c084fc;">Usulan Warga &amp; Pokir</span>
+            <strong id="kpi-plans-usulan" class="plan-kpi-value" style="color:#c084fc;">0</strong>
+            <span id="kpi-plans-usulan-sub" class="plan-kpi-sub">Aspirasi masyarakat &amp; Dewan</span>
+          </div>
+          <div class="plan-kpi-card">
+            <span class="plan-kpi-label" style="color:var(--accent-sky);">Total Pagu &amp; Serapan</span>
+            <strong id="kpi-plans-pagu" class="plan-kpi-value" style="color:var(--accent-sky);font-size:16px;">Rp 0</strong>
+            <span id="kpi-plans-serapan-sub" class="plan-kpi-sub">Serapan: Rp 0 (0%)</span>
+          </div>
+        </div>
+
+        <!-- Timeline Years + Sub-Tabs Control Bar -->
+        <div class="plans-control-bar">
+          <div class="plans-timeline-row" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;color:var(--ink-muted);display:inline-flex;align-items:center;gap:5px;">
+              <i data-lucide="calendar" class="icon-xs"></i> Tahun:
+            </span>
+            <div id="plans-year-pills" class="plans-year-pills"></div>
+            <button type="button" id="btn-plans-timeline-play" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;" title="Putar Linimasa Tahun 2024–2029">
+              <i data-lucide="play" class="icon-xs"></i> Putar
+            </button>
+          </div>
+
+          <div class="plans-subtabs" role="tablist">
+            <button type="button" id="plans-tab-map" class="plans-subtab-btn active" data-plans-tab="map">
+              <i data-lucide="map" class="icon-xs"></i> Peta &amp; Daftar Proyek
+            </button>
+            <button type="button" id="plans-tab-priority" class="plans-subtab-btn" data-plans-tab="priority">
+              <i data-lucide="award" class="icon-xs"></i> Prioritas Usulan
+              <span id="plans-priority-badge" class="prio-tab-pill hidden">0</span>
+            </button>
+            <button type="button" id="plans-tab-recap" class="plans-subtab-btn" data-plans-tab="recap">
+              <i data-lucide="bar-chart-3" class="icon-xs"></i> Rekap Wilayah &amp; OPD
+            </button>
+            <button type="button" id="plans-tab-moderation" class="plans-subtab-btn hidden" data-plans-tab="moderation">
+              <i data-lucide="shield-check" class="icon-xs"></i> Moderasi &amp; Usulan
+              <span id="plans-mod-badge" class="mod-count-pill hidden">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 1: MAP + CATALOG SPLIT -->
+        <div id="plans-panel-map" class="plans-workspace">
+          <div class="plans-map-pane">
+            <div id="plans-map"></div>
+
+            <!-- Interactive Geometry Pick Mode Helper -->
+            <div id="plans-pick-banner" class="plans-pick-banner hidden">
+              <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                <i data-lucide="crosshair" class="icon-sm" style="color:var(--accent-sky);flex-shrink:0;"></i>
+                <span id="plans-pick-instruction" style="font-size:12px;font-weight:700;">Klik peta untuk menentukan titik lokasi...</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                <button type="button" id="btn-plans-pick-hand" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;" aria-pressed="false" title="Aktifkan Mode Geser Peta sementara">
+                  <i data-lucide="hand" class="icon-xs"></i> <span>Geser Peta</span>
+                </button>
+                <button type="button" id="btn-plans-pick-done" class="btn btn-emerald hidden" style="padding:5px 10px;font-size:11px;">Selesai Gambar</button>
+                <button type="button" id="btn-plans-pick-cancel" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;">Batal</button>
+              </div>
+            </div>
+
+            <!-- Map Top-Right Basemap & Boundary Switch -->
+            <div class="plans-map-tools">
+              <button type="button" id="btn-plans-hand-tool" class="btn-icon plan-map-ctrl" title="Alat Geser Peta (Hand Tool)" aria-pressed="false" style="width:34px;height:34px;">
+                <i data-lucide="hand" class="icon-xs" style="color:var(--accent-sky);"></i>
+              </button>
+              <button type="button" id="btn-plans-center" class="btn-icon plan-map-ctrl" title="Fokus Kota Tegal" style="width:34px;height:34px;">
+                <i data-lucide="compass" class="icon-xs" style="color:var(--accent-sky);"></i>
+              </button>
+              <button type="button" id="btn-plans-toggle-bounds" class="btn btn-ghost plan-map-ctrl active-plan-tool" style="padding:6px 10px;font-size:11px;" title="Tampilkan Batas 27 Kelurahan">
+                <i data-lucide="layers" class="icon-xs"></i> Batas Kelurahan
+              </button>
+              <select id="plans-basemap-select" class="field-select plan-map-ctrl" style="width:auto;padding:6px 10px;font-size:11px;">
+                <option value="satellite">Peta Satelit (Esri)</option>
+                <option value="dark">Mode Gelap</option>
+                <option value="osm">Peta Jalan (OSM)</option>
+                <option value="light">Terang Minimalis</option>
+              </select>
+            </div>
+
+            <!-- Status Legend Overlay -->
+            <div class="plans-map-legend">
+              <div class="legend-item"><span class="legend-dot" style="background:#8b5cf6;"></span> Usulan Warga</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ec4899;"></span> Reses / Pokir DPRD</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#3b82f6;"></span> Rencana / DED / Tender</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Sedang Konstruksi</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#10b981;"></span> Selesai / Terealisasi</div>
+              <div class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span> Tertunda</div>
+            </div>
+          </div>
+
+          <!-- Right Catalog Pane -->
+          <aside class="plans-list-pane">
+            <div class="plans-filter-bar">
+              <div style="position:relative;">
+                <i data-lucide="search" class="icon-xs" style="position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-muted);"></i>
+                <input type="text" id="plans-search-input" class="field-input" style="padding:8px 10px 8px 32px;font-size:12px;" placeholder="Cari judul proyek, kelurahan, OPD..." />
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <select id="plans-filter-status" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                  <option value="all">Semua Status Realisasi</option>
+                  <option value="usulan_warga">1. Usulan Warga</option>
+                  <option value="rencana_rkpd">2. Rencana / RKPD</option>
+                  <option value="perencanaan_ded">3. Perencanaan / DED</option>
+                  <option value="tender_pbj">4. Tender / PBJ</option>
+                  <option value="konstruksi">5. Konstruksi (%)</option>
+                  <option value="selesai">6. Selesai / Terealisasi</option>
+                  <option value="tertunda">7. Tertunda / Batal</option>
+                </select>
+                <select id="plans-filter-kec" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                  <option value="all">Semua Kecamatan</option>
+                  <option value="TEGAL BARAT">Tegal Barat</option>
+                  <option value="TEGAL TIMUR">Tegal Timur</option>
+                  <option value="TEGAL SELATAN">Tegal Selatan</option>
+                  <option value="MARGADANA">Margadana</option>
+                </select>
+                <select id="plans-filter-sector" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                  <option value="all">Semua Sektor</option>
+                </select>
+                <select id="plans-filter-opd" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                  <option value="all">Semua OPD Pelaksana</option>
+                </select>
+              </div>
+              <select id="plans-filter-channel" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                <option value="all">Semua Jalur Usulan &amp; Proyek</option>
+                <option value="warga">Khusus Usulan Warga (Reguler)</option>
+                <option value="reses_pokir">Khusus Usulan Reses / Pokir DPRD</option>
+                <option value="pemda">Proyek Pemerintah / OPD Non-Usulan</option>
+              </select>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span id="plans-list-count" class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);">0 proyek ditampilkan</span>
+                <button type="button" id="btn-plans-clear-filters" class="btn btn-ghost hidden" style="padding:3px 8px;font-size:10.5px;">Reset Filter</button>
+              </div>
+            </div>
+
+            <div id="plans-cards-container" class="plans-cards-list"></div>
+          </aside>
+        </div>
+
+        <!-- SUB-PANEL 2: TABEL PRIORITAS USULAN WARGA & RESES / POKIR (HYBRID 4 PILAR) -->
+        <div id="plans-panel-priority" class="plans-priority-wrap hidden">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;">
+            <div style="min-width:0;">
+              <h3 style="margin:0;font-family:var(--font-display);font-size:17px;">Tabel Prioritas Usulan Warga &amp; Reses / Pokir DPRD</h3>
+              <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);line-height:1.45;">
+                Pemeringkatan transparan usulan masyarakat &amp; Reses / Pokir DPRD menggunakan rumus objektif Hybrid 4 pilar yang sama (Urgensi, Bukti Spasial Kota Tegal, Dukungan &amp; Kesiapan).
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" id="btn-open-priority-weights" class="btn btn-ghost hidden" style="font-size:11.5px;">
+                <i data-lucide="sliders-horizontal" class="icon-xs" style="color:var(--accent-sky);"></i> Atur Bobot 4 Pilar
+              </button>
+              <button type="button" id="btn-priority-export-xlsx" class="btn btn-emerald" style="font-size:11.5px;">
+                <i data-lucide="file-spreadsheet" class="icon-xs"></i> Ekspor Excel
+              </button>
+              <button type="button" id="btn-priority-print" class="btn btn-ghost" style="font-size:11.5px;">
+                <i data-lucide="printer" class="icon-xs"></i> Cetak Daftar
+              </button>
+              <button type="button" id="btn-priority-add-proposal" class="btn btn-primary" style="background:#8b5cf6;border-color:#8b5cf6;color:#fff;font-size:11.5px;">
+                <i data-lucide="megaphone" class="icon-xs"></i> + Usulan Warga
+              </button>
+              <button type="button" id="btn-priority-add-pokir" class="btn btn-primary" style="background:#db2777;border-color:#db2777;color:#fff;font-size:11.5px;">
+                <i data-lucide="landmark" class="icon-xs"></i> + Reses / Pokir
+              </button>
+            </div>
+          </div>
+
+          <div id="priority-kpi-strip" class="priority-kpi-grid tabular">
+            <div class="plan-kpi-card">
+              <span class="plan-kpi-label" style="color:#f87171;">P1 · Prioritas Utama</span>
+              <strong id="kpi-prio-p1" class="plan-kpi-value" style="color:#ef4444;">0</strong>
+              <span class="plan-kpi-sub">Skor ≥ 80 · Kandidat RKPD</span>
+            </div>
+            <div class="plan-kpi-card">
+              <span class="plan-kpi-label" style="color:#fbbf24;">P2 · Prioritas Menengah</span>
+              <strong id="kpi-prio-p2" class="plan-kpi-value" style="color:#f59e0b;">0</strong>
+              <span class="plan-kpi-sub">Skor 60–79 · Kajian DED</span>
+            </div>
+            <div class="plan-kpi-card">
+              <span class="plan-kpi-label" style="color:#38bdf8;">P3 · Prioritas Reguler</span>
+              <strong id="kpi-prio-p3" class="plan-kpi-value" style="color:#0ea5e9;">0</strong>
+              <span class="plan-kpi-sub">Skor 40–59 · Antrean reguler</span>
+            </div>
+            <div class="plan-kpi-card">
+              <span class="plan-kpi-label" style="color:#34d399;">Sudah Masuk RKPD / Selesai</span>
+              <strong id="kpi-prio-promoted" class="plan-kpi-value" style="color:#10b981;">0</strong>
+              <span id="kpi-prio-nonp-sub" class="plan-kpi-sub">0 Belum Prioritas</span>
+            </div>
+          </div>
+
+          <div id="priority-weights-bar" class="priority-weights-bar tabular"></div>
+
+          <div class="panel-card" style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+            <div class="priority-toolbar-row">
+              <div id="prio-channel-tabs" class="prio-channel-tabs" role="tablist" aria-label="Filter Jalur Usulan">
+                <button type="button" class="prio-channel-btn active" data-prio-channel="all">Semua Jalur (<span id="prio-ch-count-all">0</span>)</button>
+                <button type="button" class="prio-channel-btn" data-prio-channel="warga"><i data-lucide="megaphone" class="icon-xs"></i> Usulan Warga (<span id="prio-ch-count-warga">0</span>)</button>
+                <button type="button" class="prio-channel-btn" data-prio-channel="reses_pokir"><i data-lucide="landmark" class="icon-xs"></i> Reses / Pokir DPRD (<span id="prio-ch-count-pokir">0</span>)</button>
+              </div>
+              <div class="priority-dewan-controls">
+                <select id="prio-filter-dewan" class="field-select" style="padding:7px 9px;font-size:11.5px;" title="Saring berdasarkan Anggota DPRD pengampu">
+                  <option value="all">Semua Anggota Dewan (30)</option>
+                </select>
+                <select id="prio-sort-by" class="field-select" style="padding:7px 9px;font-size:11.5px;" title="Urutan daftar prioritas">
+                  <option value="score">Urutkan: Skor Prioritas Tertinggi</option>
+                  <option value="dewan_order">Urutkan: Struktur DPRD (Ketua → Komisi → Anggota)</option>
+                  <option value="dewan_az">Urutkan: Nama Anggota Dewan (A–Z)</option>
+                </select>
+              </div>
+            </div>
+            <div class="priority-filters-grid">
+              <div style="position:relative;">
+                <i data-lucide="search" class="icon-xs" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--ink-muted);"></i>
+                <input type="text" id="prio-search-input" class="field-input" style="padding:7px 10px 7px 30px;font-size:12px;" placeholder="Cari kode USL-/PKR-, judul, nama Dewan, kelurahan..." />
+              </div>
+              <select id="prio-filter-tier" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                <option value="all">Semua Tingkat Prioritas</option>
+                <option value="p1">P1 · Prioritas Utama</option>
+                <option value="p2">P2 · Prioritas Menengah</option>
+                <option value="p3">P3 · Prioritas Reguler</option>
+                <option value="belum_prioritas">Belum Prioritas</option>
+              </select>
+              <select id="prio-filter-decision" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                <option value="all">Semua Keputusan BAPPERIDA</option>
+                <option value="diterima_rkpd">Masuk Rencana RKPD</option>
+                <option value="dalam_kajian">Dalam Kajian Teknis</option>
+                <option value="antrean_berikutnya">Antrean Tahun Depan</option>
+                <option value="menunggu_kajian">Menunggu Kajian OPD</option>
+                <option value="belum_terakomodir">Belum Terakomodir</option>
+              </select>
+              <select id="prio-filter-kec" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                <option value="all">Semua Kecamatan</option>
+                <option value="TEGAL BARAT">Tegal Barat</option>
+                <option value="TEGAL TIMUR">Tegal Timur</option>
+                <option value="TEGAL SELATAN">Tegal Selatan</option>
+                <option value="MARGADANA">Margadana</option>
+              </select>
+              <select id="prio-filter-sector" class="field-select" style="padding:7px 9px;font-size:11.5px;">
+                <option value="all">Semua Sektor</option>
+              </select>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span id="priority-table-count" class="tabular" style="font-size:11px;font-weight:700;color:var(--ink-muted);">0 usulan warga ditampilkan</span>
+              <span style="font-size:10.5px;color:var(--ink-muted);">U = Urgensi · S = Bukti Spasial · D = Dukungan Warga · K = Kesiapan</span>
+            </div>
+            <div id="priority-table-container" style="overflow-x:auto;border:1px solid var(--line-subtle);border-radius:10px;">
+              <table class="data-table tabular">
+                <thead>
+                  <tr>
+                    <th style="width:68px;">Rank</th>
+                    <th>Kode, Jalur &amp; Usulan</th>
+                    <th style="width:165px;">Skor Hybrid (0–100)</th>
+                    <th style="width:130px;">Prioritas</th>
+                    <th style="width:155px;">Keputusan &amp; Tahap</th>
+                    <th>Alasan Resmi BAPPERIDA</th>
+                    <th style="text-align:right;width:190px;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="priority-table-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: REKAP PEMERATAAN WILAYAH & OPD -->
+        <div id="plans-panel-recap" class="plans-recap-wrap hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h3 style="margin:0;font-family:var(--font-display);font-size:17px;">Rekap Pemerataan Wilayah &amp; Kinerja OPD</h3>
+              <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);">Memantau sebaran proyek pembangunan dan anggaran di 4 Kecamatan, 27 Kelurahan, serta OPD Pelaksana sesuai filter tahun aktif.</p>
+            </div>
+            <div id="plans-recap-untouched-pill" class="badge-chip badge-amber">0 Kelurahan belum tersentuh</div>
+          </div>
+
+          <div id="plans-recap-kecamatan" class="plans-recap-kec-grid tabular"></div>
+
+          <div class="plans-recap-tables-grid">
+            <div class="panel-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <h4 style="margin:0;font-family:var(--font-display);font-size:14px;">Sebaran per 27 Kelurahan</h4>
+                <select id="plans-recap-kel-filter" class="field-select" style="width:auto;padding:5px 10px;font-size:11px;">
+                  <option value="all">Semua 27 Kelurahan</option>
+                  <option value="untouched">Belum Ada Proyek (0)</option>
+                  <option value="covered">Sudah Ada Proyek (&ge;1)</option>
+                </select>
+              </div>
+              <div style="max-height:360px;overflow-y:auto;border:1px solid var(--line-subtle);border-radius:10px;">
+                <table class="data-table tabular">
+                  <thead>
+                    <tr>
+                      <th>Kelurahan</th>
+                      <th>Kecamatan</th>
+                      <th>Proyek</th>
+                      <th>Selesai</th>
+                      <th>Pagu</th>
+                    </tr>
+                  </thead>
+                  <tbody id="plans-recap-kelurahan-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <h4 style="margin:0 0 12px;font-family:var(--font-display);font-size:14px;">Kinerja Realisasi per OPD Pelaksana</h4>
+              <div style="max-height:360px;overflow-y:auto;border:1px solid var(--line-subtle);border-radius:10px;">
+                <table class="data-table tabular">
+                  <thead>
+                    <tr>
+                      <th>OPD Pelaksana</th>
+                      <th>Paket</th>
+                      <th>Selesai</th>
+                      <th>Berjalan</th>
+                      <th>Pagu &amp; Serapan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="plans-recap-opd-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="plans-recap-dewan-card" class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <i data-lucide="landmark" class="icon-sm" style="color:#f472b6;"></i>
+                <h4 style="margin:0;font-family:var(--font-display);font-size:14px;">Rekap Usulan Reses / Pokir per Anggota Dewan DPRD</h4>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <select id="plans-recap-dewan-sort" class="field-select" style="width:auto;padding:5px 10px;font-size:11px;">
+                  <option value="dewan_order">Urut: Struktur DPRD (Ketua → Komisi → Anggota)</option>
+                  <option value="total">Urut: Jumlah Usulan Terbanyak</option>
+                  <option value="dewan_az">Urut: Nama Dewan (A–Z)</option>
+                </select>
+                <span id="plans-recap-dewan-count" class="badge-chip badge-pokir tabular">0 Anggota Dewan · 0 Usulan</span>
+              </div>
+            </div>
+            <div style="max-height:300px;overflow-y:auto;border:1px solid var(--line-subtle);border-radius:10px;">
+              <table class="data-table tabular">
+                <thead>
+                  <tr>
+                    <th>Nama &amp; Jabatan Anggota Dewan</th>
+                    <th>Fraksi &amp; Dapil</th>
+                    <th>Total Usulan</th>
+                    <th>Sebaran Kel.</th>
+                    <th>Status Tindak Lanjut</th>
+                    <th>Pagu RKPD</th>
+                  </tr>
+                </thead>
+                <tbody id="plans-recap-dewan-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: MODERASI & USULAN WARGA -->
+        <div id="plans-panel-moderation" class="plans-recap-wrap hidden">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:17px;">Pusat Moderasi Usulan &amp; Laporan Warga</h3>
+            <p style="margin:3px 0 0;font-size:12px;color:var(--ink-muted);">Setujui usulan warga baru untuk tayang publik, promosikan ke Rencana RKPD, atau beri tanggapan resmi atas laporan lapangan warga.</p>
+          </div>
+          <div class="plans-mod-grid">
+            <div class="panel-card">
+              <h4 style="margin:0 0 12px;font-family:var(--font-display);font-size:14px;display:flex;align-items:center;gap:8px;">
+                <i data-lucide="megaphone" class="icon-sm" style="color:#c084fc;"></i> Usulan Warga &amp; Draf Internal
+              </h4>
+              <div id="plans-mod-proposals-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+            <div class="panel-card">
+              <h4 style="margin:0 0 12px;font-family:var(--font-display);font-size:14px;display:flex;align-items:center;gap:8px;">
+                <i data-lucide="message-square" class="icon-sm" style="color:var(--accent-sky);"></i> Laporan &amp; Pertanyaan Warga
+              </h4>
+              <div id="plans-mod-feedbacks-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Modal: Add / Edit Spatial Object -->
+  <div id="modal-asset-form" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="asset-form-title">Tambah Objek Spasial</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-asset-form"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-asset" class="modal-body">
+        <input type="hidden" id="form-asset-id" />
+        <input type="hidden" id="form-asset-type" />
+        <input type="hidden" id="form-asset-geometry" />
+        <input type="hidden" id="form-asset-radius" />
+
+        <div>
+          <label class="field-label" for="form-asset-name">Nama Objek Spasial</label>
+          <input type="text" id="form-asset-name" class="field-input" required placeholder="Contoh: Jalan Lingkar Utara / Alun-Alun" />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 120px;gap:12px;">
+          <div>
+            <label class="field-label" for="form-asset-category">Kategori</label>
+            <select id="form-asset-category" class="field-select" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="form-asset-color">Warna</label>
+            <input type="color" id="form-asset-color" value="#38bdf8" class="field-input" style="height:41px;padding:4px;cursor:pointer;" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label">Ikon Objek</label>
+          <input type="hidden" id="form-asset-icon" />
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--line-subtle);">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div id="form-asset-icon-preview" class="cat-icon-box" style="width:34px;height:34px;border-radius:9px;background:rgba(56,189,248,0.16);border:1px solid rgba(56,189,248,0.35);">
+                <i data-lucide="map-pin" class="icon-sm" style="color:#38bdf8;"></i>
+              </div>
+              <div style="min-width:0;">
+                <div id="form-asset-icon-name" style="font-size:12px;font-weight:700;color:var(--ink-primary);">map-pin</div>
+                <div id="form-asset-icon-mode" style="font-size:10px;color:var(--ink-muted);">Deteksi otomatis dari nama &amp; kategori</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <button type="button" id="btn-asset-icon-auto" class="btn btn-ghost" style="padding:5px 9px;font-size:11px;">Otomatis</button>
+              <button type="button" id="btn-asset-icon-toggle" class="btn btn-ghost" style="padding:5px 9px;font-size:11px;">Pilih Ikon</button>
+            </div>
+          </div>
+          <div id="form-asset-icon-picker-box" class="hidden" style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+            <input type="text" id="form-asset-icon-search" class="field-input" style="padding:7px 10px;font-size:12px;" placeholder="Cari ikon (mosque, hospital, school, store...)" />
+            <div id="form-asset-icon-list" class="icon-grid"></div>
+          </div>
+        </div>
+
+        <div id="form-asset-wilayah-badge" style="font-size:11px;font-weight:700;color:var(--accent-sky);background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.25);padding:8px 11px;border-radius:10px;">
+          Wilayah: Kota Tegal
+        </div>
+
+        <div>
+          <label class="field-label" for="form-asset-ipb-code">Tautan Indikator IPB 2026 (Opsional)</label>
+          <select id="form-asset-ipb-code" class="field-select" style="font-size:12px;">
+            <option value="">(Tidak tertaut ke kode IPB)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="form-asset-desc">Keterangan / Deskripsi</label>
+          <textarea id="form-asset-desc" rows="2" class="field-textarea" required placeholder="Deskripsi detail objek..."></textarea>
+        </div>
+
+        <div>
+          <label class="field-label" for="form-asset-photo">Foto Lapangan (Opsional — Link Google Drive / URL Gambar)</label>
+          <input type="text" id="form-asset-photo" class="field-input" placeholder="https://drive.google.com/file/d/.../view atau https://..." />
+          <div style="margin-top:4px;font-size:10.5px;color:var(--text-muted);">Tip Google Drive: setel berbagi file ke <em>"Siapa saja yang memiliki link (Viewer)"</em>. Link otomatis dikonversi.</div>
+          <div id="form-asset-photo-status" class="hidden" style="margin-top:4px;font-size:11px;font-weight:600;"></div>
+          <img id="form-asset-photo-preview" alt="Pratinjau Foto" class="hidden" style="margin-top:8px;width:100%;max-height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line-subtle);" />
+        </div>
+
+        <div>
+          <label class="field-label" for="form-asset-ref">Link Referensi (Opsional)</label>
+          <input type="url" id="form-asset-ref" class="field-input" placeholder="https://..." />
+        </div>
+
+        <div style="border-top:1px solid var(--line-subtle);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="field-label" style="margin:0;">Atribut Tambahan / Keterangan Khusus</span>
+            <button type="button" id="btn-add-asset-attr" class="btn btn-ghost" style="padding:4px 9px;font-size:11px;">+ Atribut</button>
+          </div>
+          <div id="form-asset-attrs-container" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-asset-form">Batal</button>
+          <button type="submit" class="btn btn-primary"><i data-lucide="save" class="icon-xs"></i> Simpan Objek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Custom Category -->
+  <div id="modal-category-form" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-category-title">Buat Kategori Baru</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-category-form"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-category" class="modal-body">
+        <input type="hidden" id="form-cat-id" />
+        <div>
+          <label class="field-label" for="form-cat-name">Nama Kategori</label>
+          <input type="text" id="form-cat-name" class="field-input" required placeholder="Contoh: Wisata Kuliner, Pasar Tradisional" />
+        </div>
+        <div>
+          <label class="field-label" for="form-cat-cluster">Klaster Bidang</label>
+          <select id="form-cat-cluster" class="field-select" required></select>
+        </div>
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;">
+          <div>
+            <label class="field-label" for="form-cat-color">Warna Aksen</label>
+            <input type="color" id="form-cat-color" value="#38bdf8" class="field-input" style="height:41px;padding:4px;cursor:pointer;" />
+          </div>
+          <div>
+            <label class="field-label" for="form-cat-icon-search">Cari Ikon</label>
+            <input type="text" id="form-cat-icon-search" class="field-input" placeholder="Cari ikon (leaf, store...)" />
+          </div>
+        </div>
+        <div id="form-cat-icon-list" class="icon-grid"></div>
+        <div>
+          <label class="field-label" for="form-cat-desc">Deskripsi Singkat (Opsional)</label>
+          <textarea id="form-cat-desc" rows="2" class="field-textarea" placeholder="Penjelasan kategori..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-category-form">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Kategori</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Cluster Create / Edit (Admin) -->
+  <div id="modal-cluster-form" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-cluster-title">Tambah Klaster Baru</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-cluster-form"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-cluster" class="modal-body">
+        <input type="hidden" id="form-cluster-id" />
+        <div>
+          <label class="field-label" for="form-cluster-name">Nama Klaster Bidang</label>
+          <input type="text" id="form-cluster-name" class="field-input" required placeholder="Contoh: 8. Wisata, Kuliner & UMKM" />
+        </div>
+        <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;">
+          <div>
+            <label class="field-label" for="form-cluster-color">Warna Aksen</label>
+            <input type="color" id="form-cluster-color" value="#38bdf8" class="field-input" style="height:41px;padding:4px;cursor:pointer;" />
+          </div>
+          <div>
+            <label class="field-label" for="form-cluster-icon-search">Cari Ikon</label>
+            <input type="text" id="form-cluster-icon-search" class="field-input" placeholder="Cari ikon (compass, trees...)" />
+          </div>
+        </div>
+        <div id="form-cluster-icon-list" class="icon-grid"></div>
+        <div>
+          <label class="field-label" for="form-cluster-desc">Deskripsi Klaster (Opsional)</label>
+          <textarea id="form-cluster-desc" rows="2" class="field-textarea" placeholder="Penjelasan cakupan kategori dalam klaster ini..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-cluster-form">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Klaster</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Matrix -->
+  <div id="modal-add-matrix" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Buat Matriks Tematik Baru</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-add-matrix"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-add-matrix" class="modal-body">
+        <div>
+          <label class="field-label" for="form-matrix-title">Nama Matriks / Topik</label>
+          <input type="text" id="form-matrix-title" class="field-input" required placeholder="Contoh: Persebaran Balita Stunting per RT 2026" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="form-matrix-unit-level">Tingkat Wilayah</label>
+            <select id="form-matrix-unit-level" class="field-select">
+              <option value="kelurahan">Kelurahan (27 Wilayah)</option>
+              <option value="rt">RT / RW (1.089 RT)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="form-matrix-value-mode">Mode Pengukuran Data</label>
+            <select id="form-matrix-value-mode" class="field-select">
+              <option value="index_1_4">Indeks Skor (1–4)</option>
+              <option value="numeric">Angka Kuantitatif (Penduduk, KK, Unit...)</option>
+              <option value="category">Kategori Wilayah (4 Kelas)</option>
+            </select>
+          </div>
+        </div>
+        <div id="create-matrix-numeric-opts" class="hidden" style="display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;padding:10px;border-radius:10px;border:1px solid var(--line-subtle);background:rgba(15,23,42,0.45);">
+          <div>
+            <label class="field-label" for="form-matrix-unit-label">Satuan Default</label>
+            <input type="text" id="form-matrix-unit-label" class="field-input" value="Jiwa" placeholder="Jiwa / KK / Unit" />
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer;margin-top:16px;">
+            <input type="checkbox" id="form-matrix-allow-density" checked style="width:15px;height:15px;accent-color:var(--accent-sky);" />
+            Hitung otomatis Kepadatan / Ha
+          </label>
+        </div>
+        <div id="create-matrix-indicators-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span id="create-matrix-ind-heading" class="field-label" style="margin:0;">Daftar Indikator</span>
+            <button type="button" id="btn-add-create-ind" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;">+ Indikator</button>
+          </div>
+          <div id="create-matrix-indicators-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-add-matrix">Batal</button>
+          <button type="submit" class="btn btn-primary">Buat Matriks</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Matrix Indicators -->
+  <div id="modal-edit-indicators" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Kelola Indikator Matriks</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-edit-indicators"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-edit-indicators" class="modal-body">
+        <div>
+          <label class="field-label" for="form-edit-matrix-title">Nama Matriks / Topik</label>
+          <input type="text" id="form-edit-matrix-title" class="field-input" required />
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="field-label" style="margin:0;">Daftar Indikator (Skor tetap terjaga)</span>
+            <button type="button" id="btn-add-edit-ind" class="btn btn-ghost" style="padding:5px 10px;font-size:11px;">+ Indikator</button>
+          </div>
+          <div id="edit-matrix-indicators-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-edit-indicators">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Manage Kelurahan & Boundaries -->
+  <div id="modal-manage-kelurahan" class="modal-overlay hidden">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3>Kelola Kelurahan &amp; Batas Wilayah</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-manage-kelurahan"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="form-add-kelurahan" style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;">
+          <div>
+            <label class="field-label" for="new-kel-kec">Kecamatan</label>
+            <input type="text" id="new-kel-kec" class="field-input" required placeholder="TEGAL BARAT" />
+          </div>
+          <div>
+            <label class="field-label" for="new-kel-name">Nama Kelurahan</label>
+            <input type="text" id="new-kel-name" class="field-input" required placeholder="Nama Kelurahan" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:41px;">Tambah</button>
+        </form>
+
+        <div style="background:var(--bg-surface);border:1px solid var(--line-subtle);border-radius:12px;padding:12px;">
+          <label class="field-label" for="geojson-boundary-input">Impor Batas Resmi Kelurahan (.geojson / .json)</label>
+          <input type="file" id="geojson-boundary-input" accept=".geojson,.json" class="field-input" style="padding:8px;" />
+        </div>
+
+        <div style="max-height:240px;overflow-y:auto;border:1px solid var(--line-subtle);border-radius:12px;">
+          <table class="data-table">
+            <thead>
+              <tr><th>Kecamatan</th><th>Kelurahan</th><th>Geometri</th><th style="text-align:right;">Aksi</th></tr>
+            </thead>
+            <tbody id="manage-kelurahan-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Masuk / Daftar (Supabase Auth) -->
+  <div id="modal-auth" class="modal-overlay hidden" style="z-index:19000;">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-head">
+        <h3 style="display:flex;align-items:center;gap:8px;">
+          <i data-lucide="lock" class="icon-sm" style="color:var(--accent-sky);"></i>
+          <span id="auth-modal-title">Masuk ke SINERGIS Tegal</span>
+        </h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-auth" title="Tutup"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-auth" class="modal-body" style="display:flex;flex-direction:column;gap:10px;" novalidate>
+        <button type="button" id="btn-auth-google" class="btn" style="justify-content:center;gap:10px;background:#ffffff;color:#0f172a;border:1px solid #cbd5e1;font-weight:700;padding:10px 14px;border-radius:10px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+            <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.13H1.03v3.14C3.05 21.18 7.21 24 12 24Z"/>
+            <path fill="#FBBC05" d="M5.03 14.02A7.18 7.18 0 0 1 4.65 12c0-.7.13-1.38.38-2.02V6.84H1.03A11.96 11.96 0 0 0 0 12c0 1.93.46 3.76 1.03 5.16l4-3.14Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.83l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.82 1.03 6.84l4 3.14c.98-2.94 3.73-5.23 6.97-5.23Z"/>
+          </svg>
+          <span>Lanjutkan dengan Google</span>
+        </button>
+        <div style="display:flex;align-items:center;gap:10px;margin:2px 0;">
+          <span style="flex:1;height:1px;background:var(--line-subtle);"></span>
+          <span style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.4px;">atau dengan email</span>
+          <span style="flex:1;height:1px;background:var(--line-subtle);"></span>
+        </div>
+        <div class="role-switcher" role="group" aria-label="Mode akun" style="align-self:flex-start;">
+          <button type="button" class="role-btn active" id="auth-tab-signin">Masuk</button>
+          <button type="button" class="role-btn" id="auth-tab-signup">Daftar</button>
+        </div>
+        <div id="auth-field-name" class="hidden">
+          <label class="field-label" for="auth-name">Nama Lengkap</label>
+          <input type="text" id="auth-name" class="field-input" autocomplete="name" placeholder="Nama Anda / Unit OPD" />
+        </div>
+        <div>
+          <label class="field-label" for="auth-email">Email</label>
+          <input type="email" id="auth-email" class="field-input" autocomplete="email" placeholder="nama@instansi.go.id" required />
+        </div>
+        <div>
+          <label class="field-label" for="auth-password">Kata Sandi</label>
+          <input type="password" id="auth-password" class="field-input" autocomplete="current-password" placeholder="Minimal 8 karakter" minlength="8" required />
+        </div>
+        <div id="auth-error" class="hidden" role="alert" style="font-size:12px;color:#fda4af;background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.35);padding:8px 10px;border-radius:8px;"></div>
+        <div id="auth-info" class="hidden" style="font-size:12px;color:#7dd3fc;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);padding:8px 10px;border-radius:8px;"></div>
+        <button type="submit" id="btn-auth-submit" class="btn btn-primary" style="justify-content:center;">Masuk</button>
+        <div style="font-size:11px;color:var(--ink-muted);line-height:1.5;">Gunakan akun Google untuk masuk instan tanpa email konfirmasi, atau gunakan email &amp; kata sandi terdaftar.</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Alert / Confirm -->
+  <div id="modal-alert" class="modal-overlay hidden" style="z-index:20000;">
+    <div class="modal-box" style="max-width:400px;text-align:center;">
+      <div class="modal-body">
+        <div id="modal-alert-icon-container" class="alert-icon alert-icon-info"></div>
+        <h4 id="modal-alert-title" style="margin:0;font-family:var(--font-display);font-size:17px;">Perhatian</h4>
+        <div id="modal-alert-message" style="font-size:13px;color:var(--ink-secondary);line-height:1.55;"></div>
+        <div id="modal-alert-buttons" style="display:flex;justify-content:center;gap:10px;padding-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Live CCTV Viewer (HLS / Snapshot / Standby) -->
+  <div id="modal-cctv-viewer" class="modal-overlay hidden" style="z-index:12000;">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3 style="display:flex;align-items:center;gap:8px;">
+          <i data-lucide="video" class="icon-sm" style="color:var(--accent-emerald);"></i>
+          <span id="cctv-viewer-title">Pantauan CCTV Kota Tegal</span>
+        </h3>
+        <button type="button" class="btn-icon" id="btn-close-cctv-viewer" title="Tutup Pemantau CCTV"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div class="modal-body">
+        <div id="cctv-viewer-meta"></div>
+        <div id="cctv-viewer-stage" class="cctv-stage"></div>
+        <div id="cctv-viewer-actions" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit CCTV Camera (Admin) -->
+  <div id="modal-cctv-form" class="modal-overlay hidden" style="z-index:13000;">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="cctv-form-title">Konfigurasi Kamera CCTV</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-cctv-form"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-cctv" class="modal-body">
+        <input type="hidden" id="form-cctv-id" />
+        <div>
+          <label class="field-label" for="form-cctv-name">Nama Titik CCTV</label>
+          <input type="text" id="form-cctv-name" class="field-input" required placeholder="Contoh: CCTV Simpang Pasar Pagi" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="form-cctv-agency">Instansi / OPD</label>
+            <input type="text" id="form-cctv-agency" class="field-input" required placeholder="Dishub / Diskominfo" />
+          </div>
+          <div>
+            <label class="field-label" for="form-cctv-category">Kategori Pantau</label>
+            <select id="form-cctv-category" class="field-select">
+              <option value="lalu_lintas">Lalu Lintas &amp; ATCS</option>
+              <option value="banjir_rob">Banjir, Pompa &amp; Rob</option>
+              <option value="ruang_publik">Ruang Publik &amp; Kota</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="form-cctv-lat">Latitude</label>
+            <input type="number" step="any" id="form-cctv-lat" class="field-input tabular" required value="-6.8694" />
+          </div>
+          <div>
+            <label class="field-label" for="form-cctv-lng">Longitude</label>
+            <input type="number" step="any" id="form-cctv-lng" class="field-input tabular" required value="109.1256" />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="form-cctv-feed-type">Tipe Feed</label>
+            <select id="form-cctv-feed-type" class="field-select">
+              <option value="simulation">Standby Telemetry (Belum Ada Stream)</option>
+              <option value="hls">Live HLS (.m3u8)</option>
+              <option value="snapshot">Snapshot Gambar (Refresh 10s)</option>
+              <option value="embed">Embed Halaman CCTV (iframe)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="form-cctv-status">Status Kamera</label>
+            <select id="form-cctv-status" class="field-select">
+              <option value="standby">Standby</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline / Perawatan</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="form-cctv-url">URL Stream / Snapshot (Opsional untuk Standby)</label>
+          <input type="url" id="form-cctv-url" class="field-input" placeholder="https://.../stream.m3u8 atau https://.../snapshot.jpg" />
+        </div>
+        <div>
+          <label class="field-label" for="form-cctv-notes">Catatan Lokasi</label>
+          <textarea id="form-cctv-notes" rows="2" class="field-textarea" placeholder="Keterangan arah pandang atau objek sekitar..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-cctv-form">Batal</button>
+          <button type="submit" class="btn btn-primary"><i data-lucide="save" class="icon-xs"></i> Simpan Kamera</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Data Sources & Attribution -->
+  <div id="modal-data-credits" class="modal-overlay hidden" style="z-index:12000;">
+    <div class="modal-box modal-lg">
+      <div class="modal-head">
+        <h3><i data-lucide="database" class="icon-sm" style="color:var(--accent-sky);"></i> Sumber Data, Standar &amp; Lisensi SINERGIS Tegal</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-data-credits"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12px;color:var(--ink-secondary);line-height:1.55;">
+          Platform <strong>SINERGIS Tegal</strong> (Sistem Informasi Geografis Terintegrasi Kota Tegal) memadukan data perencanaan pemerintah daerah dengan sumber geospasial dan meteorologi terbuka resmi (tanpa biaya lisensi berbayar) sesuai prinsip keterbukaan informasi &amp; Satu Data Indonesia.
+        </p>
+        <div class="credits-list">
+          <div class="credit-item">
+            <strong>Batas Administratif 27 Kelurahan Kota Tegal (33.76)</strong>
+            <span>BPS / Kemendagri via Humanitarian Data Exchange (HDX-BPS-2020) · Proyeksi WGS84 / UTM Zona 49S.</span>
+          </div>
+          <div class="credit-item">
+            <strong>Peta Dasar &amp; Citra Satelit</strong>
+            <span>Esri World Imagery, Esri Dark/Light Gray Canvas (&copy; Esri &amp; GIS Community) dan OpenStreetMap Tiles (&copy; OpenStreetMap contributors, ODbL).</span>
+          </div>
+          <div class="credit-item">
+            <strong>Pencarian Lokasi &amp; Fasilitas Publik Kota Tegal</strong>
+            <span>Photon &amp; Nominatim Geocoding berbasis data OpenStreetMap (ODbL). Tautan pratinjau jalan mengarah langsung ke Google Street View resmi.</span>
+          </div>
+          <div class="credit-item">
+            <strong>Radar Hujan Live &amp; Prakiraan 6 Jam</strong>
+            <span>Open-Meteo High-Resolution Precipitation Grid (CC BY 4.0 · cakupan Real-Time Jawa Tengah &amp; Kota Tegal).</span>
+          </div>
+          <div class="credit-item">
+            <strong>Telemetri Cuaca, Kualitas Udara (AQI) &amp; Pesisir</strong>
+            <span>Open-Meteo Weather, Air Quality &amp; Marine Forecast APIs (CC BY 4.0 · koordinat pemantauan Kota Tegal &amp; Laut Jawa).</span>
+          </div>
+          <div class="credit-item">
+            <strong>Tekstur Bola Bumi 3D (Beranda)</strong>
+            <span>NASA Blue Marble Earth Observation Imagery (Domain Publik NASA).</span>
+          </div>
+          <div class="credit-item">
+            <strong>Data Spasial Kolaboratif, Matriks Risiko &amp; CCTV Kota</strong>
+            <span>Dikelola oleh BAPPERIDA, Diskominfo, Dishub, DPU-PR, dan BPBD Pemerintah Kota Tegal (Mode Lokal / siap integrasi PostgreSQL PostGIS &amp; Supabase). Contoh feed CCTV live publik: Pantau Semar / Dishub Kota Semarang (pantausemar.semarangkota.go.id).</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" data-close-modal="modal-data-credits">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Smart Import Excel/CSV OPD (Data Sektoral) -->
+  <div id="modal-sectoral-import" class="modal-overlay hidden" style="z-index:12500;">
+    <div class="modal-box modal-lg" style="max-width:780px;max-height:90vh;display:flex;flex-direction:column;">
+      <div class="modal-head">
+        <h3><i data-lucide="file-spreadsheet" class="icon-sm" style="color:var(--accent-sky);"></i> Smart Impor Excel / CSV Data Sektoral</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-sectoral-import" aria-label="Tutup Modal Impor" title="Tutup"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div class="modal-body" style="flex:1;min-height:0;max-height:none;overflow-y:auto;">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+          <div class="role-switcher" role="group" aria-label="Mode Impor Sektoral">
+            <button type="button" class="role-btn active" data-sec-import-mode="points">Rincian Lokasi (Titik + Atribut)</button>
+            <button type="button" class="role-btn" data-sec-import-mode="kelurahan">Rekap 27 Kelurahan (Matriks)</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <select id="sectoral-import-cat" class="field-select" style="width:auto;padding:7px 10px;font-size:12px;"></select>
+            <select id="sectoral-import-ipb" class="field-select" style="width:auto;max-width:210px;padding:7px 10px;font-size:11px;" title="Tautkan hasil impor ke Indikator IPB 2026 (Opsional)">
+              <option value="">(Tanpa tautan kode IPB)</option>
+            </select>
+            <button type="button" id="btn-sec-inline-add-cat" class="btn btn-ghost" style="padding:7px 10px;font-size:11px;">+ Kategori</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-surface);border:1px solid var(--line-subtle);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+          <span style="font-size:11px;font-weight:700;color:var(--ink-secondary);">Unduh Template Excel Siap Isi:</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn btn-ghost" data-sec-template="sekolah" style="padding:5px 9px;font-size:11px;">Sekolah</button>
+            <button type="button" class="btn btn-ghost" data-sec-template="kesehatan" style="padding:5px 9px;font-size:11px;">Faskes</button>
+            <button type="button" class="btn btn-ghost" data-sec-template="umum" style="padding:5px 9px;font-size:11px;">Umum</button>
+            <button type="button" class="btn btn-ghost" data-sec-template="rekap_kelurahan" style="padding:5px 9px;font-size:11px;">27 Kelurahan</button>
+          </div>
+        </div>
+
+        <label for="sectoral-import-file" style="display:block;border:2px dashed var(--line-strong);border-radius:14px;padding:18px 14px;text-align:center;cursor:pointer;background:var(--bg-surface);">
+          <input type="file" id="sectoral-import-file" accept=".xlsx,.xls,.csv" class="hidden" />
+          <i data-lucide="file-up" class="icon-md" style="color:var(--accent-sky);margin-bottom:4px;"></i>
+          <div style="font-size:12px;font-weight:700;">Pilih File Excel (.xlsx / .xls) atau CSV (.csv)</div>
+          <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">Mendukung langsung ekspor CSV/Excel Google Maps Scraper (!3d/!4d URL &amp; auto-kategori) · Kolom tambahan otomatis menjadi atribut · Tanpa Lat/Lng bisa Auto-Lacak OSM</div>
+        </label>
+
+        <div id="sectoral-mapping-box" class="hidden" style="background:var(--bg-surface);border:1px solid var(--line-subtle);border-radius:12px;padding:12px;">
+          <div style="font-size:11px;font-weight:800;color:var(--accent-sky);margin-bottom:8px;">Pemetaan Kolom Otomatis</div>
+          <div id="sec-mapping-points-wrap" class="mapping-grid">
+            <div><label class="field-label" for="sec-map-name">Nama Objek</label><select id="sec-map-name" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-lat">Latitude</label><select id="sec-map-lat" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-lng">Longitude</label><select id="sec-map-lng" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-gmaps">Link Google Maps</label><select id="sec-map-gmaps" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-address">Alamat / Jalan</label><select id="sec-map-address" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-cat">Kategori (Maps Scraper)</label><select id="sec-map-cat" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-desc">Keterangan</label><select id="sec-map-desc" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+            <div><label class="field-label" for="sec-map-kel">Kelurahan (Fallback)</label><select id="sec-map-kel" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+          </div>
+          <div id="sec-mapping-agg-wrap" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div><label class="field-label" for="sec-map-kel-agg">Kolom Kelurahan</label><select id="sec-map-kel-agg" class="field-select" style="padding:6px 8px;font-size:11px;"></select></div>
+              <div><label class="field-label" for="sec-agg-topic-title">Judul Peta Tematik Baru</label><input type="text" id="sec-agg-topic-title" class="field-input" style="padding:6px 8px;font-size:11px;" placeholder="Contoh: Rekap Jumlah Sekolah 2026" /></div>
+            </div>
+            <div>
+              <span class="field-label">Kolom Angka Indikator:</span>
+              <div id="sec-agg-metrics-list" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sectoral-preview-box" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="sec-geocode-bar" class="hidden" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.28);">
+            <span id="sec-geocode-status" style="font-size:11px;color:var(--ink-secondary);">Ada baris tanpa koordinat akurat — lacak otomatis via OpenStreetMap Kota Tegal.</span>
+            <button type="button" id="btn-sectoral-auto-geocode" class="btn btn-primary" style="padding:5px 10px;font-size:11px;">
+              <i data-lucide="wand-2" class="icon-xs"></i> Auto-Lacak Koordinat (OSM)
+            </button>
+          </div>
+          <div id="sec-preview-stats" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+          <div style="max-height:200px;overflow:auto;border:1px solid var(--line-subtle);border-radius:10px;">
+            <table class="data-table tabular">
+              <thead id="sec-preview-thead"></thead>
+              <tbody id="sec-preview-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div id="sectoral-import-footer" class="hidden" style="padding:12px 20px;border-top:1px solid var(--line-subtle);background:var(--bg-surface);display:flex;justify-content:flex-end;gap:8px;flex-shrink:0;">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-sectoral-import">Batal</button>
+        <button type="button" id="btn-sectoral-execute-import" class="btn btn-emerald">
+          <i data-lucide="check-circle-2" class="icon-xs"></i> Impor Data Terpilih
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Indikator IPB 2026 -->
+  <div id="modal-ipb-edit" class="modal-overlay hidden" style="z-index:13000;">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-head">
+        <h3><i data-lucide="edit" class="icon-sm" style="color:var(--accent-sky);"></i> Perbarui Indikator IPB</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-ipb-edit"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-ipb-edit" class="modal-body">
+        <input type="hidden" id="ipb-edit-code" />
+        <div>
+          <div id="ipb-edit-title" style="font-weight:800;font-size:13px;color:var(--ink-primary);"></div>
+          <div id="ipb-edit-opd" style="font-size:11px;color:var(--accent-sky);margin-top:3px;"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" id="ipb-edit-num-label" for="ipb-edit-num">Pembilang</label>
+            <input type="number" step="any" id="ipb-edit-num" class="field-input" placeholder="Kosongkan jika belum diisi" />
+          </div>
+          <div>
+            <label class="field-label" id="ipb-edit-den-label" for="ipb-edit-den">Penyebut</label>
+            <input type="number" step="any" id="ipb-edit-den" class="field-input" placeholder="Kosongkan jika belum diisi" />
+          </div>
+        </div>
+        <div id="ipb-edit-preview" style="font-size:11px;background:var(--bg-surface);border:1px solid var(--line-subtle);padding:8px 10px;border-radius:9px;color:var(--accent-emerald);"></div>
+        <div>
+          <label class="field-label" for="ipb-edit-doc">Link Data Dukung (Google Drive / URL OPD)</label>
+          <input type="url" id="ipb-edit-doc" class="field-input" placeholder="https://drive.google.com/..." />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-ipb-edit">Batal</button>
+          <button type="submit" class="btn btn-emerald"><i data-lucide="save" class="icon-xs"></i> Simpan Indikator</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Parameter Kota IPB 2026 -->
+  <div id="modal-ipb-params" class="modal-overlay hidden" style="z-index:13000;">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <h3><i data-lucide="sliders-horizontal" class="icon-sm" style="color:var(--accent-sky);"></i> Parameter Baseline Kota Tegal</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-ipb-params"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-ipb-params" class="modal-body">
+        <div>
+          <label class="field-label" for="ipb-param-year">Tahun Penilaian IPB</label>
+          <input type="number" id="ipb-param-year" class="field-input" required />
+        </div>
+        <div>
+          <label class="field-label" for="ipb-param-pop">Jumlah Penduduk Kota (Jiwa)</label>
+          <input type="number" id="ipb-param-pop" class="field-input" required />
+        </div>
+        <div>
+          <label class="field-label" for="ipb-param-area">Luas Wilayah Perkotaan (Ha)</label>
+          <input type="number" step="any" id="ipb-param-area" class="field-input" required />
+        </div>
+        <div>
+          <label class="field-label" for="ipb-param-poor">Jumlah Penduduk Miskin (Jiwa)</label>
+          <input type="number" id="ipb-param-poor" class="field-input" required />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink-secondary);cursor:pointer;">
+          <input type="checkbox" id="ipb-param-sync" checked style="accent-color:var(--accent-sky);" />
+          Terapkan angka penduduk &amp; luas kota baru ke semua indikator IPB terkait
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-ipb-params">Batal</button>
+          <button type="submit" class="btn btn-primary"><i data-lucide="check" class="icon-xs"></i> Terapkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Detail Lengkap Rencana Pembangunan -->
+  <div id="modal-devplan-detail" class="modal-overlay hidden" style="z-index:12500;">
+    <div class="modal-box" style="max-width:920px;max-height:92vh;">
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <h3 id="devplan-detail-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Detail Proyek Pembangunan</h3>
+          <div id="devplan-detail-subtitle" style="font-size:11px;color:var(--ink-muted);margin-top:2px;">Kota Tegal</div>
+        </div>
+        <button type="button" class="btn-icon" data-close-modal="modal-devplan-detail"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <div id="devplan-detail-body" class="modal-body" style="gap:16px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Ajukan Usulan Warga / Reses & Pokir DPRD -->
+  <div id="modal-citizen-proposal" class="modal-overlay hidden" style="z-index:12600;">
+    <div class="modal-box" style="max-width:590px;max-height:92vh;">
+      <div class="modal-head">
+        <h3 id="cp-modal-title"><i data-lucide="megaphone" class="icon-sm" style="color:#c084fc;"></i> Ajukan Usulan Pembangunan Warga</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-citizen-proposal"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-citizen-proposal" class="modal-body">
+        <input type="hidden" id="cp-channel" value="warga" />
+        <div id="cp-channel-switcher" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button type="button" class="btn btn-sm cp-channel-btn active" data-cp-channel="warga" aria-pressed="true">
+            <i data-lucide="megaphone" class="icon-xs"></i> Usulan Warga (Reguler)
+          </button>
+          <button type="button" class="btn btn-sm cp-channel-btn" data-cp-channel="reses_pokir" aria-pressed="false">
+            <i data-lucide="landmark" class="icon-xs"></i> Reses / Pokir DPRD (Wajib Login)
+          </button>
+        </div>
+
+        <div id="cp-info-banner" style="padding:10px 12px;border-radius:10px;background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.3);font-size:11.5px;color:var(--ink-secondary);line-height:1.45;">
+          Usulan Anda menjadi <strong>Tahap 1 (Usulan Warga)</strong>. Setelah dimoderasi oleh OPD/Admin, usulan dapat didukung warga lain dan dipertimbangkan masuk ke Rencana RKPD.
+        </div>
+
+        <div id="cp-pokir-fields" class="pokir-fields-box hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;font-weight:800;color:#f472b6;display:inline-flex;align-items:center;gap:6px;">
+              <i data-lucide="landmark" class="icon-xs"></i> Identitas Aspirasi Reses / Pokir DPRD (2024–2029)
+            </span>
+            <span id="cp-submitter-account-badge" class="badge-chip badge-sky" style="font-size:10px;">Akun: Belum Login</span>
+          </div>
+          <div>
+            <label class="field-label" for="cp-dewan-nama">Nama Anggota Dewan Pengampu (Wajib · Urut Struktur DPRD)</label>
+            <select id="cp-dewan-nama" class="field-select"></select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="cp-dewan-fraksi">Fraksi / Partai (Otomatis)</label>
+              <select id="cp-dewan-fraksi" class="field-select" disabled>
+                <option value="">Otomatis sesuai Dewan</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cp-dewan-dapil">Daerah Pemilihan (Otomatis)</label>
+              <select id="cp-dewan-dapil" class="field-select" disabled>
+                <option value="">Otomatis sesuai Dewan</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="cp-reses-masa">Masa Reses / RKPD</label>
+              <select id="cp-reses-masa" class="field-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label id="cp-author-label" class="field-label" for="cp-author">Nama / Perwakilan Pengusul</label>
+            <input type="text" id="cp-author" class="field-input" required placeholder="Contoh: Warga RW 04 / Karang Taruna" />
+          </div>
+          <div>
+            <label id="cp-phone-label" class="field-label" for="cp-phone">Nomor HP / WA Pengusul (Opsional)</label>
+            <input type="tel" id="cp-phone" maxlength="30" class="field-input" placeholder="08xxxxxxxxxx (Privat · Khusus Admin)" />
+          </div>
+        </div>
+        <div style="font-size:10.5px;color:var(--ink-muted);margin-top:-4px;">
+          Nomor HP / WA hanya tampil untuk Admin BAPPERIDA guna keperluan verifikasi usulan, tidak ditampilkan ke publik.
+        </div>
+
+        <div>
+          <label class="field-label" for="cp-sector">Sektor Kebutuhan</label>
+          <select id="cp-sector" class="field-select" required></select>
+        </div>
+
+        <div>
+          <label class="field-label" for="cp-title">Judul Usulan Pembangunan</label>
+          <input type="text" id="cp-title" class="field-input" required placeholder="Contoh: Peninggian Jalan & Drainase Gang Melati" />
+        </div>
+
+        <div>
+          <label class="field-label">Bentuk &amp; Lokasi Usulan di Peta Kota Tegal</label>
+          <input type="hidden" id="cp-geom-type" value="point" />
+          <input type="hidden" id="cp-geometry-json" value="[-6.8694,109.1256]" />
+          <div id="cp-geom-switcher" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+            <button type="button" class="btn btn-sm btn-primary" data-cp-geom="point" aria-pressed="true" style="justify-content:center;">
+              <i data-lucide="map-pin" class="icon-xs"></i> Titik
+            </button>
+            <button type="button" class="btn btn-sm" data-cp-geom="circle" aria-pressed="false" style="justify-content:center;">
+              <i data-lucide="circle-dot" class="icon-xs"></i> Radius
+            </button>
+            <button type="button" class="btn btn-sm" data-cp-geom="line" aria-pressed="false" style="justify-content:center;">
+              <i data-lucide="navigation" class="icon-xs"></i> Garis Jalan
+            </button>
+          </div>
+          <div id="cp-point-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <input type="number" step="any" id="cp-lat" class="field-input" required placeholder="Lat (-6.8694)" />
+            <input type="number" step="any" id="cp-lng" class="field-input" required placeholder="Lng (109.1256)" />
+          </div>
+          <div id="cp-radius-wrap" class="hidden" style="margin-bottom:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev-2);">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label for="cp-radius" style="font-size:11px;font-weight:700;color:var(--text-secondary);">Radius Area (meter)</label>
+              <input type="number" id="cp-radius" min="10" max="5000" step="10" value="150" class="field-input" style="width:110px;padding:6px 8px;" />
+              <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-xs" data-cp-radius="50">50 m</button>
+                <button type="button" class="btn btn-xs" data-cp-radius="100">100 m</button>
+                <button type="button" class="btn btn-xs" data-cp-radius="250">250 m</button>
+                <button type="button" class="btn btn-xs" data-cp-radius="500">500 m</button>
+              </div>
+            </div>
+          </div>
+          <div id="cp-line-wrap" class="hidden" style="display:flex;gap:6px;align-items:center;margin-bottom:8px;">
+            <input type="text" id="cp-line-display" class="field-input" readonly value="Belum ada garis jalan digambar" style="flex:1;" />
+            <button type="button" id="btn-cp-line-clear" class="btn btn-sm" title="Reset Garis Jalan">
+              <i data-lucide="rotate-ccw" class="icon-xs"></i>
+            </button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="btn-cp-pick-map" class="btn btn-primary" style="white-space:nowrap;">
+              <i data-lucide="crosshair" class="icon-xs"></i> <span id="cp-pick-btn-label">Pilih Titik di Peta</span>
+            </button>
+            <span id="cp-geom-hint" style="font-size:11px;color:var(--text-muted);flex:1;min-width:180px;">Klik langsung satu titik lokasi usulan di peta Kota Tegal.</span>
+          </div>
+          <div id="cp-wilayah-badge" style="margin-top:6px;font-size:11px;font-weight:700;color:var(--accent-sky);">Wilayah: Kota Tegal</div>
+          <div id="cp-duplicate-hint" class="hidden" style="margin-top:5px;padding:7px 9px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:11px;color:#fbbf24;line-height:1.4;"></div>
+        </div>
+
+        <div>
+          <label class="field-label" for="cp-desc">Uraian Kondisi &amp; Alasan Usulan</label>
+          <textarea id="cp-desc" rows="3" class="field-textarea" required placeholder="Jelaskan permasalahan lapangan dan manfaat pembangunan bagi warga sekitar..."></textarea>
+        </div>
+
+        <div>
+          <label class="field-label" for="cp-photo-url">Foto Kondisi Lapangan (Opsional — Link Google Drive / URL Gambar)</label>
+          <input type="text" id="cp-photo-url" class="field-input" placeholder="https://drive.google.com/file/d/.../view atau https://..." />
+          <div style="margin-top:4px;font-size:10.5px;color:var(--text-muted);">Unggah foto di Google Drive, setel akses <em>"Siapa saja yang memiliki link (Viewer)"</em>, lalu tempel linknya di sini.</div>
+          <div id="cp-photo-status" class="hidden" style="margin-top:4px;font-size:11px;font-weight:600;"></div>
+          <img id="cp-photo-preview" alt="Pratinjau Foto Usulan" class="hidden" style="margin-top:8px;width:100%;max-height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line-subtle);" />
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-citizen-proposal">Batal</button>
+          <button type="submit" id="btn-cp-submit" class="btn btn-primary" style="background:#8b5cf6;border-color:#8b5cf6;color:#fff;">
+            <i data-lucide="send" class="icon-xs"></i> <span id="btn-cp-submit-label">Kirim Usulan Warga</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Tambah / Edit Rencana Pembangunan (Pegawai & Pimpinan) -->
+  <div id="modal-devplan-form" class="modal-overlay hidden" style="z-index:12700;">
+    <div class="modal-box" style="max-width:740px;max-height:92vh;">
+      <div class="modal-head">
+        <h3 id="dp-form-modal-title"><i data-lucide="hard-hat" class="icon-sm" style="color:var(--accent-sky);"></i> Tambah Rencana Pembangunan</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-devplan-form"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-devplan" class="modal-body">
+        <input type="hidden" id="dp-edit-id" />
+        <input type="hidden" id="dp-geometry-json" />
+
+        <div>
+          <label class="field-label" for="dp-title">Nama Proyek / Rencana Pembangunan</label>
+          <input type="text" id="dp-title" class="field-input" required placeholder="Contoh: Revitalisasi Pasar / Polder Pengendali Rob..." />
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-status">Tahap Status Realisasi</label>
+            <select id="dp-status" class="field-select" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="dp-sector">Sektor</label>
+            <select id="dp-sector" class="field-select" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="dp-visibility">Visibilitas Publik</label>
+            <select id="dp-visibility" class="field-select">
+              <option value="public">Terbuka ke Publik</option>
+              <option value="draft">Draf Internal OPD</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-year-start">Tahun Mulai</label>
+            <input type="number" id="dp-year-start" class="field-input" min="2020" max="2035" value="2026" required />
+          </div>
+          <div>
+            <label class="field-label" for="dp-year-end">Tahun Selesai</label>
+            <input type="number" id="dp-year-end" class="field-input" min="2020" max="2035" value="2026" required />
+          </div>
+          <div>
+            <label class="field-label" for="dp-progress">Progres Fisik (%)</label>
+            <input type="number" id="dp-progress" class="field-input" min="0" max="100" value="0" />
+          </div>
+          <div>
+            <label class="field-label" for="dp-geom-type">Bentuk Peta</label>
+            <select id="dp-geom-type" class="field-select">
+              <option value="point">Titik (Point)</option>
+              <option value="circle">Radius (Circle)</option>
+              <option value="line">Jalur (Line)</option>
+              <option value="polygon">Kawasan (Polygon)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="dp-radius-wrap" class="hidden">
+          <label class="field-label" for="dp-radius">Radius Area (meter)</label>
+          <input type="number" id="dp-radius" min="10" max="5000" step="10" value="150" class="field-input" placeholder="150" />
+        </div>
+
+        <div>
+          <label class="field-label">Lokasi Geospasial di Kota Tegal</label>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <input type="text" id="dp-coords-display" class="field-input" style="flex:1;min-width:180px;" placeholder="-6.8694, 109.1256" />
+            <button type="button" id="btn-dp-pick-map" class="btn btn-primary">
+              <i data-lucide="crosshair" class="icon-xs"></i> Pilih / Gambar di Peta
+            </button>
+          </div>
+          <div id="dp-wilayah-badge" style="margin-top:6px;font-size:11px;font-weight:700;color:var(--accent-sky);">Wilayah: Kota Tegal</div>
+        </div>
+
+        <div id="dp-delay-reason-wrap" class="hidden">
+          <label class="field-label" for="dp-delay-reason" style="color:var(--accent-danger);">Alasan Penundaan (Terbuka ke Publik)</label>
+          <textarea id="dp-delay-reason" rows="2" class="field-textarea" placeholder="Jelaskan alasan penundaan secara transparan kepada masyarakat..."></textarea>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-pagu">Pagu Anggaran (Rp)</label>
+            <input type="number" id="dp-pagu" class="field-input" min="0" step="1000000" value="0" />
+          </div>
+          <div>
+            <label class="field-label" for="dp-serapan">Realisasi Serapan (Rp)</label>
+            <input type="number" id="dp-serapan" class="field-input" min="0" step="1000000" value="0" />
+          </div>
+          <div>
+            <label class="field-label" for="dp-funding">Sumber Dana</label>
+            <select id="dp-funding" class="field-select"></select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-opd">OPD Penanggung Jawab</label>
+            <select id="dp-opd" class="field-select"></select>
+          </div>
+          <div>
+            <label class="field-label" for="dp-contractor">Kontraktor / Pelaksana</label>
+            <input type="text" id="dp-contractor" class="field-input" placeholder="Contoh: PT Karya Mandiri / Dalam Proses Tender" />
+          </div>
+        </div>
+
+        <div class="pokir-fields-box" style="padding:9px 11px;">
+          <div style="display:grid;grid-template-columns:170px 1fr 190px;gap:10px;align-items:end;">
+            <div>
+              <label class="field-label" for="dp-channel">Jalur Usulan / Sumber</label>
+              <select id="dp-channel" class="field-select">
+                <option value="pemda">Proyek OPD / Reguler</option>
+                <option value="warga">Usulan Warga (Musrenbang)</option>
+                <option value="reses_pokir">Reses / Pokir DPRD</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="dp-dewan-nama">Nama Anggota Dewan (Reses / Pokir)</label>
+              <select id="dp-dewan-nama" class="field-select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="dp-pengusul-hp">Nomor HP Pengusul (Privat Admin)</label>
+              <input type="tel" id="dp-pengusul-hp" maxlength="30" class="field-input" placeholder="08xxxxxxxxxx (Opsional)" />
+            </div>
+          </div>
+          <div id="dp-pokir-extra-wrap" class="hidden" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div>
+              <label class="field-label" for="dp-dewan-fraksi">Fraksi / Partai (Otomatis)</label>
+              <select id="dp-dewan-fraksi" class="field-select" disabled>
+                <option value="">Otomatis sesuai Dewan</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="dp-dewan-dapil">Dapil (Otomatis)</label>
+              <select id="dp-dewan-dapil" class="field-select" disabled>
+                <option value="">Otomatis sesuai Dewan</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="dp-reses-masa">Masa Reses / RKPD</label>
+              <select id="dp-reses-masa" class="field-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-desc">Uraian Rencana Pembangunan</label>
+            <textarea id="dp-desc" rows="2" class="field-textarea" required placeholder="Apa yang akan dibangun & ruang lingkup pekerjaannya..."></textarea>
+          </div>
+          <div>
+            <label class="field-label" for="dp-benefit">Manfaat untuk Masyarakat</label>
+            <textarea id="dp-benefit" rows="2" class="field-textarea" placeholder="Dampak positif bagi warga sekitar..."></textarea>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="dp-milestones">Target Multi-Years per Tahun (Opsional — format: <code>2026: Uraian target</code> per baris)</label>
+          <textarea id="dp-milestones" rows="2" class="field-textarea" placeholder="2026: Pembebasan & pondasi&#10;2027: Konstruksi gedung utama"></textarea>
+        </div>
+
+        <div>
+          <label class="field-label" for="dp-docs">Tautan Dokumen Pendukung DED / KAK / RAB (Opsional — format: <code>Judul | https://...</code> per baris)</label>
+          <textarea id="dp-docs" rows="2" class="field-textarea" placeholder="Dokumen DED 2026 (PDF) | https://bapperida.tegalkota.go.id/"></textarea>
+        </div>
+
+        <div>
+          <label class="field-label" for="dp-internal-notes">Catatan Internal OPD / Rapat Pimpinan (Tersembunyi dari Masyarakat Umum)</label>
+          <textarea id="dp-internal-notes" rows="2" class="field-textarea" placeholder="Catatan koordinasi internal antar OPD..."></textarea>
+        </div>
+
+        <!-- 4-Phase Photo URL Adder (Google Drive / URL) -->
+        <div style="border-top:1px solid var(--line-subtle);padding-top:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">Dokumentasi Foto 4 Fase (Link Google Drive / URL)</span>
+            <span style="font-size:10.5px;color:var(--text-muted);">Setel akses Drive ke <em>Viewer Publik</em></span>
+          </div>
+          <div style="display:grid;grid-template-columns:110px 1fr 1fr auto;gap:8px;align-items:center;">
+            <select id="dp-photo-phase-select" class="field-select" style="font-size:11.5px;">
+              <option value="before">1. Eksisting</option>
+              <option value="concept">2. Desain/Konsep</option>
+              <option value="progress">3. Progres</option>
+              <option value="after">4. Hasil Akhir</option>
+            </select>
+            <input type="text" id="dp-photo-url-input" class="field-input" style="font-size:12px;" placeholder="https://drive.google.com/file/d/.../view" />
+            <input type="text" id="dp-photo-caption-input" class="field-input" style="font-size:12px;" placeholder="Keterangan foto (opsional)..." />
+            <button type="button" id="btn-dp-add-photo" class="btn btn-ghost" style="white-space:nowrap;">
+              <i data-lucide="plus" class="icon-xs"></i> Tambah
+            </button>
+          </div>
+          <div id="dp-form-photos-summary" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:6px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-devplan-form">Batal</button>
+          <button type="submit" class="btn btn-emerald"><i data-lucide="save" class="icon-xs"></i> Simpan Rencana Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Update Tahap & Progres (Pegawai & Pimpinan) -->
+  <div id="modal-devplan-stage" class="modal-overlay hidden" style="z-index:12800;">
+    <div class="modal-box" style="max-width:480px;">
+      <div class="modal-head">
+        <h3><i data-lucide="trending-up" class="icon-sm" style="color:var(--accent-amber);"></i> Update Tahap &amp; Progres Proyek</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-devplan-stage"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-devplan-stage" class="modal-body">
+        <input type="hidden" id="dp-stage-id" />
+        <div id="dp-stage-project-name" style="font-size:13px;font-weight:700;color:var(--ink-primary);"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="dp-stage-status">Tahap Terbaru</label>
+            <select id="dp-stage-status" class="field-select" required></select>
+          </div>
+          <div>
+            <label class="field-label" for="dp-stage-progress">Progres Fisik (%)</label>
+            <input type="number" id="dp-stage-progress" class="field-input" min="0" max="100" required />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="dp-stage-serapan">Realisasi Serapan Anggaran (Rp)</label>
+          <input type="number" id="dp-stage-serapan" class="field-input" min="0" step="1000000" />
+        </div>
+        <div id="dp-stage-delay-wrap" class="hidden">
+          <label class="field-label" for="dp-stage-delay-reason" style="color:var(--accent-danger);">Alasan Penundaan (Publik)</label>
+          <textarea id="dp-stage-delay-reason" rows="2" class="field-textarea"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="dp-stage-note">Catatan Riwayat Pembaruan</label>
+          <textarea id="dp-stage-note" rows="2" class="field-textarea" placeholder="Contoh: Pengecoran struktur lantai 2 selesai..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-devplan-stage">Batal</button>
+          <button type="submit" class="btn btn-primary"><i data-lucide="check" class="icon-xs"></i> Simpan Pembaruan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Penilaian Teknis & Prioritas Usulan Warga (Admin / BAPPERIDA) -->
+  <div id="modal-priority-eval" class="modal-overlay hidden" style="z-index:12850;">
+    <div class="modal-box modal-lg" style="max-width:580px;">
+      <div class="modal-head">
+        <h3><i data-lucide="award" class="icon-sm" style="color:#f59e0b;"></i> Penilaian Teknis &amp; Prioritas Usulan</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-priority-eval"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-priority-eval" class="modal-body">
+        <input type="hidden" id="pe-plan-id" />
+        <div id="pe-plan-meta" style="padding:10px 12px;border-radius:10px;background:var(--bg-surface);border:1px solid var(--line-subtle);"></div>
+
+        <div id="pe-live-score-preview" class="tabular" style="padding:10px 12px;border-radius:10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.28);"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="pe-urgensi">Nilai Urgensi &amp; Dampak (Skala 1–4)</label>
+            <select id="pe-urgensi" class="field-select" required>
+              <option value="4">4 - Sangat Mendesak / Darurat (100)</option>
+              <option value="3">3 - Tinggi / Berdampak Luas (75)</option>
+              <option value="2">2 - Sedang / Reguler (50)</option>
+              <option value="1">1 - Rendah (25)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="pe-kesiapan">Kesiapan Lahan &amp; Teknis (Skala 1–4)</label>
+            <select id="pe-kesiapan" class="field-select" required>
+              <option value="4">4 - Siap Penuh / Lahan Clear (100)</option>
+              <option value="3">3 - Memadai / Perlu Kajian Ringan (75)</option>
+              <option value="2">2 - Perlu Verifikasi Aset / DED (50)</option>
+              <option value="1">1 - Terkendala Lahan / Kewenangan (25)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="pe-override">Penetapan / Override Prioritas</label>
+            <select id="pe-override" class="field-select">
+              <option value="">Otomatis Sesuai Skor Hybrid</option>
+              <option value="p1">Override → P1 (Prioritas Utama)</option>
+              <option value="p2">Override → P2 (Prioritas Menengah)</option>
+              <option value="p3">Override → P3 (Prioritas Reguler)</option>
+              <option value="belum_prioritas">Override → Belum Prioritas</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="pe-decision">Keputusan BAPPERIDA</label>
+            <select id="pe-decision" class="field-select" required>
+              <option value="menunggu_kajian">Menunggu Kajian OPD</option>
+              <option value="dalam_kajian">Dalam Kajian Teknis</option>
+              <option value="diterima_rkpd">Masuk Rencana RKPD</option>
+              <option value="antrean_berikutnya">Antrean Tahun Depan</option>
+              <option value="belum_terakomodir">Belum Terakomodir</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="pe-reason">Alasan Resmi BAPPERIDA (Tampil Terbuka ke Warga · Wajib jika Override / Belum Terakomodir)</label>
+          <textarea id="pe-reason" rows="3" class="field-textarea" placeholder="Contoh: Lolos verifikasi teknis DPU-PR, masuk prioritas RKPD TA 2027 — atau alasan teknis jika belum terakomodir..."></textarea>
+        </div>
+
+        <label id="pe-promote-wrap" style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);cursor:pointer;">
+          <input type="checkbox" id="pe-promote-rkpd" style="width:16px;height:16px;accent-color:#10b981;" />
+          <span style="font-size:12px;font-weight:700;color:var(--accent-emerald);">Sekaligus promosikan tahap usulan ini menjadi Rencana / RKPD</span>
+        </label>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-priority-eval">Batal</button>
+          <button type="submit" class="btn btn-primary"><i data-lucide="save" class="icon-xs"></i> Simpan Penilaian Prioritas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Pengaturan Bobot 4 Pilar Prioritas (Admin) -->
+  <div id="modal-priority-weights" class="modal-overlay hidden" style="z-index:12860;">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <h3><i data-lucide="sliders-horizontal" class="icon-sm" style="color:var(--accent-sky);"></i> Atur Bobot 4 Pilar Prioritas</h3>
+        <button type="button" class="btn-icon" data-close-modal="modal-priority-weights"><i data-lucide="x" class="icon-sm"></i></button>
+      </div>
+      <form id="form-priority-weights" class="modal-body">
+        <p style="margin:0;font-size:12px;color:var(--ink-muted);line-height:1.45;">
+          Sesuaikan bobot rumus penilaian Hybrid (otomatis dinormalisasi ke total <strong>100%</strong>).
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label class="field-label" for="pw-urgensi">Urgensi Lapangan (%)</label>
+            <input type="number" id="pw-urgensi" class="field-input tabular" min="0" max="100" required />
+          </div>
+          <div>
+            <label class="field-label" for="pw-spasial">Bukti Spasial (%) </label>
+            <input type="number" id="pw-spasial" class="field-input tabular" min="0" max="100" required />
+          </div>
+          <div>
+            <label class="field-label" for="pw-dukungan">Dukungan Warga (%)</label>
+            <input type="number" id="pw-dukungan" class="field-input tabular" min="0" max="100" required />
+          </div>
+          <div>
+            <label class="field-label" for="pw-kesiapan">Kesiapan Teknis (%)</label>
+            <input type="number" id="pw-kesiapan" class="field-input tabular" min="0" max="100" required />
+          </div>
+        </div>
+        <div id="pw-sum-note" class="tabular" style="font-size:11.5px;font-weight:700;color:var(--accent-sky);">Total bobot: 100%</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button type="button" id="btn-pw-reset" class="btn btn-ghost" style="font-size:11.5px;">Reset Bawaan (35/25/20/20)</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-ghost" data-close-modal="modal-priority-weights">Batal</button>
+            <button type="submit" class="btn btn-primary"><i data-lucide="check" class="icon-xs"></i> Terapkan Bobot</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

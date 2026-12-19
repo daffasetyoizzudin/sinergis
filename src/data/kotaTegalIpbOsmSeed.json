@@ -1,0 +1,550 @@
+{
+  "harvestedAt": "2026-12-02T18:03:32.949Z",
+  "source": "OpenStreetMap (Overpass API & Photon Geocoder)",
+  "totalCount": 33,
+  "countsByIpbCode": {
+    "13.1": 3,
+    "12.1": 3,
+    "12.2": 4,
+    "12.3": 5,
+    "18.2": 1,
+    "15.1": 7,
+    "12.4": 0,
+    "16.1": 1,
+    "36.1": 0,
+    "7.1": 1,
+    "7.2": 2,
+    "17.1": 1,
+    "25.3": 1,
+    "19.1": 3
+  },
+  "items": [
+    {
+      "id": "so-osm-2",
+      "name": "RSU Islam Harapan Anda",
+      "lat": -6.875858,
+      "lng": 109.128643,
+      "category_id": "cat-kesehatan",
+      "ipb_code": "13.1",
+      "opd": "DINKES",
+      "desc_text": "Kel. RANDUGUNTING, Kec. TEGAL SELATAN · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "13.1",
+        "OPD": "DINKES",
+        "Tipe_OSM": "amenity:hospital"
+      }
+    },
+    {
+      "id": "so-osm-3",
+      "name": "RS Mitra Keluarga Tegal",
+      "lat": -6.866705,
+      "lng": 109.121414,
+      "category_id": "cat-kesehatan",
+      "ipb_code": "13.1",
+      "opd": "DINKES",
+      "desc_text": "Kel. PEKAUMAN, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "13.1",
+        "OPD": "DINKES",
+        "Tipe_OSM": "amenity:hospital"
+      }
+    },
+    {
+      "id": "so-osm-4",
+      "name": "RSUD Kardinah Tegal",
+      "lat": -6.884809,
+      "lng": 109.134832,
+      "category_id": "cat-kesehatan",
+      "ipb_code": "13.1",
+      "opd": "DINKES",
+      "desc_text": "Jl. KS. Tubun No.2, Kejambon, Kec. Tegal Timur, Kota Tegal, Jawa Tengah · Kel. KEJAMBON (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "13.1",
+        "OPD": "DINKES",
+        "Tipe_OSM": "amenity:hospital"
+      }
+    },
+    {
+      "id": "so-osm-5",
+      "name": "SMA Negeri 1 Tegal",
+      "lat": -6.872013,
+      "lng": 109.141481,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.1",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. SLEROK, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.1",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:school"
+      }
+    },
+    {
+      "id": "so-osm-6",
+      "name": "SMPN 2 Tegal",
+      "lat": -6.8743,
+      "lng": 109.142058,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.2",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. KEJAMBON, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.2",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:school"
+      }
+    },
+    {
+      "id": "so-osm-7",
+      "name": "SMPN 1 Tegal",
+      "lat": -6.869849,
+      "lng": 109.141271,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.2",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. PANGGUNG, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.2",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:school"
+      }
+    },
+    {
+      "id": "so-osm-8",
+      "name": "Sekolah Pius",
+      "lat": -6.865815,
+      "lng": 109.128768,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.2",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. KRATON, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.2",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:school"
+      }
+    },
+    {
+      "id": "so-osm-9",
+      "name": "Sekolah THHK Tegal",
+      "lat": -6.858426,
+      "lng": 109.137111,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.2",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. TEGALSARI, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.2",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:school"
+      }
+    },
+    {
+      "id": "so-osm-10",
+      "name": "PGSD UPP4 UNNES Tegal",
+      "lat": -6.871313,
+      "lng": 109.12068,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.3",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. KEMANDUNGAN, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.3",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:university"
+      }
+    },
+    {
+      "id": "so-osm-11",
+      "name": "Universitas Pancasakti Tegal",
+      "lat": -6.851846,
+      "lng": 109.148873,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.3",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. MINTARAGEN, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.3",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:university"
+      }
+    },
+    {
+      "id": "so-osm-12",
+      "name": "Insitut Teknologi dan Bisnis Itessa",
+      "lat": -6.881895,
+      "lng": 109.119914,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.3",
+      "opd": "DISDIKBUD",
+      "desc_text": "Kel. DEBONG KULON, Kec. TEGAL SELATAN · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.3",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "amenity:college"
+      }
+    },
+    {
+      "id": "so-osm-13",
+      "name": "BNI",
+      "lat": -6.869086,
+      "lng": 109.129409,
+      "category_id": "cat-keuangan",
+      "ipb_code": "18.2",
+      "opd": "BAG. PEREKONOMIAN",
+      "desc_text": "Kel. PEKAUMAN, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "18.2",
+        "OPD": "BAG. PEREKONOMIAN",
+        "Tipe_OSM": "amenity:bank"
+      }
+    },
+    {
+      "id": "so-osm-14",
+      "name": "Kelenteng Tek Hay Kiong",
+      "lat": -6.858514,
+      "lng": 109.137477,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. TEGALSARI, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-15",
+      "name": "MASJID RSUI Harapan Anda",
+      "lat": -6.875461,
+      "lng": 109.128042,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. RANDUGUNTING, Kec. TEGAL SELATAN · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-16",
+      "name": "Masjid Agung Kota Tegal",
+      "lat": -6.867469,
+      "lng": 109.136854,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "KH Wahid Hasyim No.1921 · Kel. MANGKUKUSUMAN (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-17",
+      "name": "Masjid As Sholichin",
+      "lat": -6.860015,
+      "lng": 109.14722,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. PANGGUNG, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-18",
+      "name": "Musholla Ittihadul Muttaqin",
+      "lat": -6.863387,
+      "lng": 109.145144,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. PANGGUNG, Kec. TEGAL TIMUR · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-19",
+      "name": "Masjid dan Ponpes Ibnu Sirin",
+      "lat": -6.860752,
+      "lng": 109.122045,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. TEGALSARI, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-20",
+      "name": "masjid Al-Hikmah",
+      "lat": -6.868983,
+      "lng": 109.132064,
+      "category_id": "cat-ibadah",
+      "ipb_code": "15.1",
+      "opd": "BAG. KESRA",
+      "desc_text": "Kel. PEKAUMAN, Kec. TEGAL BARAT · Sumber: OpenStreetMap (Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "15.1",
+        "OPD": "BAG. KESRA",
+        "Tipe_OSM": "amenity:place_of_worship"
+      }
+    },
+    {
+      "id": "so-osm-21",
+      "name": "SMP Negeri 7 Kota Tegal",
+      "lat": -6.874754,
+      "lng": 109.127726,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.1",
+      "opd": "DISDIKBUD",
+      "desc_text": "Jalan Kapten Sudibyo, Pekauman · Kel. RANDUGUNTING (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.1",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "school"
+      }
+    },
+    {
+      "id": "so-osm-22",
+      "name": "SMK HARAPAN BERSAMA KOTA TEGAL",
+      "lat": -6.868389,
+      "lng": 109.101187,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.1",
+      "opd": "DISDIKBUD",
+      "desc_text": "Margadana · Kel. MARGADANA (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.1",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "service"
+      }
+    },
+    {
+      "id": "so-osm-23",
+      "name": "Kantor Maxim Indonesia - Tegal",
+      "lat": -6.869136,
+      "lng": 109.146683,
+      "category_id": "cat-ekonomi",
+      "ipb_code": "",
+      "opd": "DINKOPUKMPERDAG",
+      "desc_text": "Jalan Hanoman, Mangkukusuman · Kel. SLEROK (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "OPD": "DINKOPUKMPERDAG",
+        "Tipe_OSM": "company"
+      }
+    },
+    {
+      "id": "so-osm-24",
+      "name": "Balai Yasa Tegal",
+      "lat": -6.872369,
+      "lng": 109.143757,
+      "category_id": "cat-transportasi",
+      "ipb_code": "7.2",
+      "opd": "DISHUB",
+      "desc_text": "Balai Yasa perbengkelan kereta api PT KAI, Jalan Perintis Kemerdekaan, Slerok · Kel. SLEROK (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "7.2",
+        "OPD": "DISHUB",
+        "Tipe_OSM": "workshop"
+      }
+    },
+    {
+      "id": "so-osm-25",
+      "name": "Pasar Kejambon",
+      "lat": -6.885285,
+      "lng": 109.136199,
+      "category_id": "cat-ekonomi",
+      "ipb_code": "16.1",
+      "opd": "DINKOPUKMPERDAG",
+      "desc_text": "Jalan Sultan Agung, Kejambon · Kel. KEJAMBON (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "16.1",
+        "OPD": "DINKOPUKMPERDAG",
+        "Tipe_OSM": "marketplace"
+      }
+    },
+    {
+      "id": "so-osm-26",
+      "name": "POLTEK HARBER (Gedung A)",
+      "lat": -6.86846,
+      "lng": 109.107633,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.3",
+      "opd": "DISDIKBUD",
+      "desc_text": "Politeknik Harapan Bersama Gedung A, Pesurungan Lor · Kel. PESURUNGAN LOR (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.3",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "education"
+      }
+    },
+    {
+      "id": "so-osm-27",
+      "name": "POLTEK HARBER (Gedung C)",
+      "lat": -6.868248,
+      "lng": 109.106991,
+      "category_id": "cat-pendidikan",
+      "ipb_code": "12.3",
+      "opd": "DISDIKBUD",
+      "desc_text": "Politeknik Harapan Bersama Gedung C, Pesurungan Lor · Kel. PESURUNGAN LOR (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "12.3",
+        "OPD": "DISDIKBUD",
+        "Tipe_OSM": "education"
+      }
+    },
+    {
+      "id": "so-osm-28",
+      "name": "Terminal Tegal",
+      "lat": -6.872774,
+      "lng": 109.107534,
+      "category_id": "cat-transportasi",
+      "ipb_code": "7.1",
+      "opd": "DISHUB",
+      "desc_text": "Jalan Dr. Cipto Mangunkusumo, Ragacaya · Kel. SUMURPANGGANG (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "7.1",
+        "OPD": "DISHUB",
+        "Tipe_OSM": "bus_station"
+      }
+    },
+    {
+      "id": "so-osm-29",
+      "name": "Stasiun Tegal",
+      "lat": -6.86737,
+      "lng": 109.142547,
+      "category_id": "cat-transportasi",
+      "ipb_code": "7.2",
+      "opd": "DISHUB",
+      "desc_text": "Jalan Tentara Pelajar, Mangkukusuman · Kel. SLEROK (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "7.2",
+        "OPD": "DISHUB",
+        "Tipe_OSM": "train_station"
+      }
+    },
+    {
+      "id": "so-osm-30",
+      "name": "GOR Wisanggeni",
+      "lat": -6.878412,
+      "lng": 109.142324,
+      "category_id": "cat-olahraga-budaya",
+      "ipb_code": "17.1",
+      "opd": "DINPORAPAR",
+      "desc_text": "Gang Cendana, Slerok · Kel. KEJAMBON (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "17.1",
+        "OPD": "DINPORAPAR",
+        "Tipe_OSM": "stadium"
+      }
+    },
+    {
+      "id": "so-osm-31",
+      "name": "Pertamina",
+      "lat": -6.874464,
+      "lng": 109.143436,
+      "category_id": "cat-energi-bbm",
+      "ipb_code": "25.3",
+      "opd": "DINKOPUKMPERDAG",
+      "desc_text": "Pertamina, Slerok · Kel. SLEROK (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "25.3",
+        "OPD": "DINKOPUKMPERDAG",
+        "Tipe_OSM": "fuel"
+      }
+    },
+    {
+      "id": "so-osm-32",
+      "name": "Taman Monumen Bahari",
+      "lat": -6.849649,
+      "lng": 109.142346,
+      "category_id": "cat-rth",
+      "ipb_code": "19.1",
+      "opd": "DLH",
+      "desc_text": "Taman Monumen Bahari, Mintaragen · Kel. MINTARAGEN (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "19.1",
+        "OPD": "DLH",
+        "Tipe_OSM": "park"
+      }
+    },
+    {
+      "id": "so-osm-33",
+      "name": "Taman Poci",
+      "lat": -6.865528,
+      "lng": 109.142041,
+      "category_id": "cat-rth",
+      "ipb_code": "19.1",
+      "opd": "DLH",
+      "desc_text": "Taman Poci, Mangkukusuman · Kel. PANGGUNG (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "19.1",
+        "OPD": "DLH",
+        "Tipe_OSM": "park"
+      }
+    },
+    {
+      "id": "so-osm-34",
+      "name": "Taman Alun-Alun Timur",
+      "lat": -6.867389,
+      "lng": 109.141823,
+      "category_id": "cat-rth",
+      "ipb_code": "19.1",
+      "opd": "DLH",
+      "desc_text": "Taman Alun-Alun Timur, Mangkukusuman · Kel. SLEROK (OpenStreetMap Draf)",
+      "attributes": {
+        "Sumber": "OpenStreetMap (Draf)",
+        "Kode_IPB": "19.1",
+        "OPD": "DLH",
+        "Tipe_OSM": "park"
+      }
+    }
+  ]
+}

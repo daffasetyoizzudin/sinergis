@@ -1,0 +1,215 @@
+{
+  "attribution": "© OpenStreetMap contributors",
+  "generated_at": "2026-11-27T22:34:07.490Z",
+  "city": "Kota Tegal",
+  "pois": [
+    {
+      "name": "RSUD Kardinah Tegal",
+      "group": "kesehatan",
+      "lat": -6.884786,
+      "lng": 109.13489,
+      "address": "Jl. KS. Tubun No.2, Kejambon, Kec. Tegal Timur, Kota Tegal, Jawa Tengah, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "RS Mitra Keluarga Tegal",
+      "group": "kesehatan",
+      "lat": -6.86686,
+      "lng": 109.121203,
+      "address": "Jalan Kolonel Sugiono, Pekauman, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "RSU Islam Harapan Anda",
+      "group": "kesehatan",
+      "lat": -6.875845,
+      "lng": 109.128573,
+      "address": "Jalan Ababil, Debong Lor, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Universitas Pancasakti Tegal",
+      "group": "pendidikan",
+      "lat": -6.85178,
+      "lng": 109.148877,
+      "address": "Jalan Batam, Panggung, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Politeknik Harapan Bersama",
+      "group": "pendidikan",
+      "lat": -6.8686,
+      "lng": 109.107059,
+      "address": "JL. Mataram, Pasurungan Lor, Margadana, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "SMA Negeri 1 Tegal",
+      "group": "pendidikan",
+      "lat": -6.871978,
+      "lng": 109.141642,
+      "address": "Jalan Tentara Pelajar, Mangkukusuman, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Stasiun Tegal",
+      "group": "transportasi",
+      "lat": -6.86737,
+      "lng": 109.142547,
+      "address": "Jalan Tentara Pelajar, Mangkukusuman, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Terminal Tegal",
+      "group": "transportasi",
+      "lat": -6.872774,
+      "lng": 109.107534,
+      "address": "Terminal Tegal, Jalan Dr. Cipto Mangunkusumo, Ragacaya, Tegal, Jawa Tengah, 52122, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Pelabuhan Tegal",
+      "group": "transportasi",
+      "lat": -6.852294,
+      "lng": 109.136565,
+      "address": "Mintaragen, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Pasar Kejambon",
+      "group": "ekonomi",
+      "lat": -6.885285,
+      "lng": 109.136199,
+      "address": "Jalan Sultan Agung, Kejambon, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Pacific Mall",
+      "group": "ekonomi",
+      "lat": -6.870058,
+      "lng": 109.128923,
+      "address": "Pacific Mall, Jalan Kapten Sudibyo, Pekauman, Tegal, Jawa Tengah, 52113, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Transmart",
+      "group": "ekonomi",
+      "lat": -6.867651,
+      "lng": 109.123117,
+      "address": "Jalan Kolonel Sugiono, Pekauman, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Rita Supermall",
+      "group": "ekonomi",
+      "lat": -6.869625,
+      "lng": 109.119744,
+      "address": "Rita Supermall, 155, Jalan Kolonel Sugiono, Pekauman, Tegal, Jawa Tengah, 52133, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Museum Bahari Pantai Alam Indah",
+      "group": "publik",
+      "lat": -6.849496,
+      "lng": 109.142444,
+      "address": "Jalan Jawa, Mintaragen, Tegal",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Masjid Agung Kota Tegal",
+      "group": "publik",
+      "lat": -6.86748,
+      "lng": 109.136854,
+      "address": "Masjid Agung Kota Tegal, No.1921, Jalan Pangeran Diponegoro, Mangkukusuman, Tegal, Jawa Tengah, 52131, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "GOR Wisanggeni",
+      "group": "publik",
+      "lat": -6.878412,
+      "lng": 109.142324,
+      "address": "GOR Wisanggeni, Gang Cendana, Slerok, Tegal, Jawa Tengah, 52124, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Taman Monumen Bahari",
+      "group": "publik",
+      "lat": -6.849649,
+      "lng": 109.142346,
+      "address": "Taman Monumen Bahari, Mintaragen, Tegal, Jawa Tengah, 52121, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Taman Poci",
+      "group": "publik",
+      "lat": -6.865528,
+      "lng": 109.142041,
+      "address": "Taman Poci, Mangkukusuman, Tegal, Jawa Tengah, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Taman Alun-Alun Timur",
+      "group": "publik",
+      "lat": -6.867389,
+      "lng": 109.141823,
+      "address": "Taman Alun-Alun Timur, Mangkukusuman, Tegal, Jawa Tengah, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "BNI",
+      "group": "ekonomi",
+      "lat": -6.869083,
+      "lng": 109.12941,
+      "address": "BNI, Jalan Mayjend. Sutoyo, Pekauman, Tegal, Jawa Tengah, 52125, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Lapangan Sepak Bola Kecamatan Margadana, Kota Tegal",
+      "group": "pemerintahan",
+      "lat": -6.867041,
+      "lng": 109.101815,
+      "address": "Lapangan Sepak Bola Kecamatan Margadana, Kota Tegal, Pesurungan Lor, Tegal, Jawa Tengah, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "masjid Al-Hikmah",
+      "group": "publik",
+      "lat": -6.868983,
+      "lng": 109.132064,
+      "address": "masjid Al-Hikmah, jalan duku, Pekauman, Tegal, Jawa Tengah, 52131, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Masjid Ali bin Abi Thalib",
+      "group": "publik",
+      "lat": -6.864413,
+      "lng": 109.130396,
+      "address": "Masjid Ali bin Abi Thalib, Gg. Anggur 1, Kraton, Tegal, Jawa Tengah, 52212, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Masjid dan Ponpes Ibnu Sirin",
+      "group": "publik",
+      "lat": -6.860752,
+      "lng": 109.122045,
+      "address": "Masjid dan Ponpes Ibnu Sirin, Jalan Sawo Barat, Kraton, Tegal, Jawa Tengah, 52112, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "Masjid As Sholichin",
+      "group": "publik",
+      "lat": -6.860017,
+      "lng": 109.147221,
+      "address": "Masjid As Sholichin, Jalan Perintis Kemerdekaan, Panggung, Tegal, Jawa Tengah, 52125, Indonesia",
+      "source": "OpenStreetMap"
+    },
+    {
+      "name": "MASJID RSUI Harapan Anda",
+      "group": "publik",
+      "lat": -6.875461,
+      "lng": 109.128042,
+      "address": "MASJID RSUI Harapan Anda, Jalan Kapten Sudibyo, Pekauman, Tegal, Jawa Tengah, 52113, Indonesia",
+      "source": "OpenStreetMap"
+    }
+  ]
+}
